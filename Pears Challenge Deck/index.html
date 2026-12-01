@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iNua – Pears Challenge 2026</title>
+<title>[Video] iNua – Pears Challenge 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400;1,600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
@@ -63,6 +63,8 @@ h1,h2,h3,h4{font-family:'Poppins',sans-serif;color:var(--heading);font-weight:70
     radial-gradient(ellipse 45% 40% at 100% 100%,rgba(236,138,28,.08) 0%,transparent 60%);opacity:1}
 #s-title::before,#s-team::before{display:none}  /* these two already carry their own artwork */
 .slide.active{opacity:1;visibility:visible;transition:opacity .55s ease}
+/* slide 8 stays fully visible under slide 9 so the shared headline never flickers */
+#s-tech:has(+ #s-reach.active){opacity:1;visibility:visible;transition:none}
 .notes{display:none}
 
 .logo-corner{position:absolute;top:34px;left:44px;height:40px;opacity:.9;z-index:20}
@@ -160,6 +162,11 @@ h1,h2,h3,h4{font-family:'Poppins',sans-serif;color:var(--heading);font-weight:70
 .active .seq-missed .fp-ringing{animation:ringThenHide 4.8s ease forwards}
 @keyframes ringThenHide{0%,88%{opacity:1}100%{opacity:0}}
 .active .seq-missed .fp-missed{animation:fade .5s ease 4.4s both}
+/* Mark's slide: keep "Calling…" until the click that reveals the 60% (step 1) */
+#s-emmanuel .seq-missed .fp-ringing{animation:none;opacity:1;transition:opacity .5s ease}
+#s-emmanuel .seq-missed .fp-missed{animation:none;opacity:0;transition:opacity .5s ease}
+#s-emmanuel:not([data-step="0"]) .seq-missed .fp-ringing{opacity:0}
+#s-emmanuel:not([data-step="0"]) .seq-missed .fp-missed{opacity:1}
 
 /* ---------- girl scene (SVG built by JS) ---------- */
 .girl-scene{position:relative;overflow:hidden}
@@ -214,6 +221,8 @@ h1,h2,h3,h4{font-family:'Poppins',sans-serif;color:var(--heading);font-weight:70
 .phones .ok{background:var(--green)}
 .phones .miss{background:var(--grey);color:#fff}
 #s-emmanuel .source{margin-top:auto}
+#s-emmanuel .stat{margin-top:34px}
+#s-emmanuel .phones{margin-top:30px}
 
 /* ---------- SLIDE 2 : Alex ---------- */
 #s-peter .left img{filter:saturate(.7) brightness(.99) contrast(.97)}
@@ -256,7 +265,27 @@ h1,h2,h3,h4{font-family:'Poppins',sans-serif;color:var(--heading);font-weight:70
 .legend .lg-c{background:var(--green)}.legend .lg-g{background:var(--grey-2);border:2px solid var(--grey)}
 .legend b{font-family:'Poppins';font-size:40px;color:var(--heading);display:block;line-height:1}
 .legend span{font-size:22px;font-weight:700}
-#s-peter .source{margin-top:auto}
+#s-peter .source{margin-top:14px}
+/* story slides (Mark, Alex): pain-point row + quote pinned to the bottom */
+.story-pains{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.story-pains li{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;line-height:1.2;color:var(--text)}
+.story-pains .ms{width:50px;height:50px;border-radius:50%;background:var(--clay-soft);color:var(--clay);display:grid;place-items:center;font-size:27px;flex-shrink:0}
+.story-q{margin-top:auto;padding:4px 0 4px 22px;border-left:5px solid var(--orange);font-size:25px;font-style:italic;font-weight:600;line-height:1.38;color:var(--heading);quotes:"“" "”";text-wrap:balance}
+.story-q small{display:block;margin-top:6px;font-size:17px;font-style:normal;font-weight:700;color:var(--muted)}
+#s-emmanuel .story-q + .source{margin-top:14px}
+#s-emmanuel .story-q{font-size:34px;line-height:1.32;border-left-width:6px;padding-left:26px;margin-bottom:60px}
+#s-emmanuel .num{font-size:180px}
+/* entrance animations inside a not-yet-revealed block wait until it is revealed */
+.rv:not(.in) .a-rise,.rv:not(.in) .a-pop,.rv:not(.in) .a-fade,.rv:not(.in) .dotfield i{animation:none}
+/* slide 3 tightened to make room for pains + quote */
+#s-peter .right{padding-top:64px}
+#s-peter .peter-top{margin-top:22px}
+#s-peter .leads-box{margin-top:24px;padding:18px 24px 16px}
+#s-peter .leads-box .dotfield{grid-template-columns:repeat(25,13px);gap:6px;margin-top:12px}
+#s-peter .leads-box .dotfield i{width:13px;height:13px;border-width:1.5px}
+#s-peter .leads-n{margin-top:10px;font-size:26px}
+#s-peter .leads-n b{font-size:46px}
+#s-peter .story-pains{margin-top:28px}
 
 /* ---------- SLIDE 3 : same problem ---------- */
 .prob-text{position:absolute;left:130px;top:0;bottom:0;width:1000px;display:flex;flex-direction:column;justify-content:center;gap:54px}
@@ -315,29 +344,53 @@ h1,h2,h3,h4{font-family:'Poppins',sans-serif;color:var(--heading);font-weight:70
 
 /* ---------- SLIDE 4 ---------- */
 #s-problem .pr-head{position:absolute;left:110px;right:110px;top:90px;display:flex;justify-content:center}
+/* ---------- WHY IT'S HARD (rural call centres) ---------- */
+#s-why .pr-head{position:absolute;left:110px;right:110px;top:90px;display:flex;justify-content:center}
+#s-why .what-t{font-size:62px;line-height:1.18;text-align:center;max-width:1650px;text-wrap:balance}
+#s-why .what-t em.m{color:var(--accent)}
+#s-why .what-t em.s{color:var(--orange-deep)}
+#s-why .why-sub{position:absolute;left:0;right:0;top:350px;text-align:center;font-family:'Poppins';font-weight:700;font-size:30px;color:var(--orange-ink)}
+#s-why .why-cards{position:absolute;left:110px;right:110px;top:430px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}
+.why-card{background:#fff;border-radius:28px;border:1px solid var(--line-light);box-shadow:0 14px 40px rgba(120,70,20,.11);padding:30px 28px 32px;
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.why-card .ic{width:92px;height:92px;border-radius:50%;background:var(--clay-soft);color:var(--clay);display:grid;place-items:center}
+.why-card .ic .ms{font-size:52px}
+.why-card h3{font-size:31px;color:var(--heading)}
+.why-card p{font-size:22px;font-weight:700;line-height:1.35;color:var(--text)}
+.why-card .hops{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.why-card .hops span{background:var(--orange-soft);color:var(--orange-ink);font-weight:800;font-size:18px;padding:5px 12px;border-radius:99px}
+.why-card .hops .ms{font-size:22px;color:var(--clay)}
+#s-why .how{position:absolute;left:0;right:0;top:860px;text-align:center;font-family:'Poppins';font-weight:800;font-size:96px;color:var(--orange-num);line-height:1}
 #s-problem .what-t{font-size:62px;line-height:1.18;text-align:center;max-width:1650px;text-wrap:balance}
 #s-problem .what-t em.m{color:var(--accent)}
 #s-problem .what-t em.s{color:var(--orange-deep)}
-#s-problem .matrix-wrap{position:absolute;left:150px;top:390px;width:648px;height:562px}
+#s-problem .matrix-wrap{position:absolute;left:150px;top:400px;width:648px;height:562px}
 #s-problem .matrix{left:0;top:0;transform:scale(.72);transform-origin:top left}
-#s-problem .conn{position:absolute;right:120px;top:380px;width:800px}
-#s-problem .conn-h{font-family:'Poppins';font-weight:700;font-size:30px;color:var(--heading);margin-bottom:16px}
-#s-problem .cbar{display:flex;height:78px;border-radius:18px;overflow:hidden;box-shadow:0 10px 26px rgba(120,70,20,.12)}
-#s-problem .cs{display:flex;align-items:center;justify-content:center;font-family:'Poppins';font-weight:800;font-size:28px;color:#fff}
-#s-problem .cs.on,#s-problem .clegend i.on{background:var(--green)}
-#s-problem .cs.off,#s-problem .clegend i.off{background:var(--orange-deep)}
-#s-problem .cs.nodev,#s-problem .clegend i.nodev{background:#E7B877}
-#s-problem .cs.nocov,#s-problem .clegend i.nocov{background:#C9B79F}
-#s-problem .cs.off{font-size:34px}
-#s-problem .clegend{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;margin:16px 0 8px;font-size:19px;font-weight:700;color:var(--text)}
-#s-problem .clegend div{display:flex;align-items:flex-start;gap:9px;line-height:1.25}
-#s-problem .clegend i{flex:none;width:18px;height:18px;border-radius:5px;margin-top:2px}
-#s-problem .clegend .hl{color:var(--orange-ink)}
-#s-problem .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
-#s-problem .chip{background:rgba(255,255,255,.75);border:1px solid var(--line-light);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
-#s-problem .chip b{font-family:'Poppins';font-weight:800;font-size:54px;line-height:1;color:var(--orange-num)}
-#s-problem .chip span{font-size:18px;font-weight:700;line-height:1.25;color:var(--text)}
+#s-problem .conn{position:absolute;right:100px;top:345px;width:860px;display:flex;flex-direction:column;gap:16px}
+#s-problem .conn-h{font-family:'Poppins';font-weight:700;font-size:30px;color:var(--heading);margin-bottom:12px}
+/* connection bar: legend text sits inside each segment; the 42% segment is taller and larger */
+#s-problem .cbar{display:flex;align-items:center;height:190px}
+#s-problem .cs{height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 8px;text-align:center;color:#fff}
+#s-problem .cs b{font-family:'Poppins';font-weight:800;font-size:30px;line-height:1}
+#s-problem .cs span{font-size:15px;font-weight:700;line-height:1.2}
+#s-problem .cs.on{background:var(--green);border-radius:18px 0 0 18px}
+#s-problem .cs.off{background:var(--orange-deep);height:190px;border-radius:16px;box-shadow:0 12px 30px rgba(160,70,10,.3);position:relative;z-index:1}
+#s-problem .cs.off b{font-size:64px}
+#s-problem .cs.off span{font-size:19px;max-width:300px}
+#s-problem .cs.nodev{background:#E7B877;color:var(--heading)}
+#s-problem .cs.nocov{background:#C9B79F;color:var(--heading);border-radius:0 18px 18px 0}
+#s-problem .conn .source{margin-top:8px}
+#s-problem .chip{background:rgba(255,255,255,.75);border:1px solid var(--line-light);border-radius:20px;padding:14px 24px;display:flex;align-items:center;gap:22px}
+#s-problem .chip b{font-family:'Poppins';font-weight:800;font-size:54px;line-height:1;color:var(--orange-num);flex:none;min-width:130px}
+#s-problem .chip div{display:flex;flex-direction:column;gap:4px}
+#s-problem .chip span{font-size:21px;font-weight:700;line-height:1.25;color:var(--text);text-wrap:balance}
 #s-problem .chip small{font-size:14px;font-weight:700;color:var(--muted)}
+/* click-by-click reveal: elements with data-at="n" appear from step n */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+#s-problem .rv.in .r-rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+#s-problem .matrix .q.empty.rv{transform:none;transition:opacity .3s ease}
+#s-problem .matrix .q.empty.rv.in{animation:pop .7s cubic-bezier(.2,.7,.2,1) both,glowPulse 2.6s ease-in-out infinite .7s}
 #s-problem .stats{position:absolute;right:130px;top:380px;width:760px;display:flex;flex-direction:column;gap:44px}
 #s-problem .stat-n{font-size:96px}
 #s-problem .stat-l{font-size:28px;margin:6px 0 12px}
@@ -407,7 +460,27 @@ h1,h2,h3,h4{font-family:'Poppins',sans-serif;color:var(--heading);font-weight:70
   background:var(--heading);color:#fff;padding:14px 34px;border-radius:999px;font-weight:800;font-size:24px;white-space:nowrap}
 #s-who .wall .ms{font-size:30px;color:var(--gold)}
 #s-who .who-sub{position:absolute;top:128px;left:0;right:0;text-align:center;font-family:'Poppins';font-weight:700;font-size:26px;letter-spacing:.08em;text-transform:uppercase;color:var(--orange-ink)}
-#s-who .tiles{position:absolute;top:205px;left:100px;right:100px;bottom:80px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+#s-who .tiles{position:absolute;top:205px;left:400px;right:400px;bottom:80px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:60px}
+/* slide 4: smaller tiles, no faces/names */
+#s-who .tiles{top:235px;bottom:auto;left:120px;right:120px;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px;align-items:stretch}
+#s-who .tile{padding-bottom:22px;border-radius:26px}
+#s-who .seg-title{height:116px;padding:0 14px;font-size:25px;gap:10px}
+#s-who .seg-title .ms{font-size:34px}
+#s-who .country{display:inline-flex;align-items:center;gap:6px;margin-top:20px;padding:6px 16px;border-radius:99px;background:var(--orange-soft);color:var(--orange-ink);font-weight:800;font-size:19px}
+#s-who .country .ms{font-size:22px}
+#s-who .pains{padding:28px 18px 0;gap:24px}
+#s-who .pains li{font-size:21px;gap:12px}
+#s-who .pains .ms{width:50px;height:50px;font-size:27px}
+#s-who .tile q{margin-top:auto;padding:28px 18px 4px;font-size:20px;line-height:1.38}
+#s-who .t-agri .seg-title{background:linear-gradient(160deg,#E3F1D0 0%,#BFDF9C 100%)}
+#s-who .t-agri .seg-title .ms{color:var(--green-dark)}
+#s-who .t-help .seg-title{background:linear-gradient(160deg,#E4ECF7 0%,#BCD2EC 100%)}
+#s-who .t-help .seg-title .ms{color:#2F5E8E}
+#s-who .t-ngo .seg-title{background:linear-gradient(160deg,#F6E3EC 0%,#E9C0D3 100%)}
+#s-who .t-ngo .seg-title .ms{color:#8E3F63}
+#s-who .tile .tq{margin-top:auto;padding:28px 18px 4px;font-size:20px;line-height:1.38;font-style:italic;color:var(--muted)}
+#s-who .tile .tq q{display:inline;padding:0;margin:0;font-size:inherit;line-height:inherit;color:inherit}
+#s-who .tile .tq .by{font-style:normal;font-weight:800;white-space:nowrap}
 .tile{background:#fff;border-radius:30px;padding:0 0 26px;box-shadow:0 14px 40px rgba(120,70,20,.11);border:1px solid var(--line-light);
   display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden}
 .tile .p-photo{--ps:220px;border-width:6px}
@@ -421,10 +494,10 @@ h1,h2,h3,h4{font-family:'Poppins',sans-serif;color:var(--heading);font-weight:70
 .seg-title .ms{font-size:40px;color:var(--orange-ink)}
 .tile:nth-child(2) .seg-title{background:linear-gradient(160deg,#E3F1D0 0%,#BFDF9C 100%)}
 .tile:nth-child(2) .seg-title .ms{color:var(--green-dark)}
-.tile:nth-child(3) .seg-title{background:linear-gradient(160deg,#FFF0C2 0%,#F7D575 100%)}
-.tile:nth-child(3) .seg-title .ms{color:var(--gold-ink)}
-.tile:nth-child(4) .seg-title{background:linear-gradient(160deg,#DDF0E3 0%,#AFDAC0 100%)}
-.tile:nth-child(4) .seg-title .ms{color:var(--brand-green)}
+.tile:nth-child(1) .seg-title{background:linear-gradient(160deg,#FFF0C2 0%,#F7D575 100%)}
+.tile:nth-child(1) .seg-title .ms{color:var(--gold-ink)}
+.tile:nth-child(2) .seg-title{background:linear-gradient(160deg,#DDF0E3 0%,#AFDAC0 100%)}
+.tile:nth-child(2) .seg-title .ms{color:var(--brand-green)}
 .pains{list-style:none;width:100%;padding:30px 26px 0;display:flex;flex-direction:column;gap:26px;text-align:left}
 .pains li{display:flex;align-items:center;gap:16px;font-weight:800;font-size:24px;line-height:1.2;color:var(--text)}
 .pains .ms{width:60px;height:60px;border-radius:50%;background:var(--clay-soft);color:var(--clay);display:grid;place-items:center;font-size:32px;flex-shrink:0}
@@ -451,9 +524,52 @@ h1,h2,h3,h4{font-family:'Poppins',sans-serif;color:var(--heading);font-weight:70
 #s-who .around .ms{font-size:22px;color:var(--line)}
 
 /* ---------- SLIDE 6 : imagine now ---------- */
-#s-imagine .head{position:absolute;top:44px;left:0;right:0;text-align:center}
-#s-imagine .head h2{font-size:52px;color:var(--heading);font-weight:800}
+#s-team h2{position:absolute;top:50px;left:0;right:0;text-align:center;font-size:56px}
+#s-team .kelley{position:absolute;left:80px;top:200px;width:540px;background:#fff;border-radius:32px;box-shadow:0 18px 48px rgba(70,60,40,.12);padding:40px 40px 34px}
+#s-team .kelley .qm{position:absolute;top:-20px;left:30px;font-family:'Poppins';font-weight:800;font-size:150px;line-height:1;color:var(--orange-deep);opacity:.9}
+#s-team .kelley p{font-family:'Poppins';font-weight:600;font-size:33px;line-height:1.3;color:var(--heading);margin-top:30px}
+#s-team .kelley small{display:block;margin-top:20px;font-size:22px;font-weight:700;color:var(--muted)}
+#s-team .kelley small b{color:var(--orange-ink)}
+#s-team svg.tri{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#s-team svg.tri path{fill:rgba(255,244,224,.55);stroke:var(--orange-deep);stroke-width:8;stroke-linejoin:round;stroke-dasharray:2100;stroke-dashoffset:2100;fill-opacity:0;transition:stroke-dashoffset 1.6s ease,fill-opacity .8s ease 1.2s}
+#s-team:not([data-step="0"]) svg.tri path{stroke-dashoffset:0;fill-opacity:1}
+#s-team .tri-logo{position:absolute;left:1160px;top:600px;width:320px;margin-left:-160px}
+#s-team .tf{position:absolute;width:360px;margin-left:-180px;display:flex;flex-direction:column;align-items:center;text-align:center}
+#s-team .tf .p-photo{--ps:180px;border-width:6px}
+#s-team .tf .p-name{font-family:'Poppins';font-weight:800;font-size:36px;color:var(--heading);margin-top:8px;line-height:1.1}
+#s-team .tf .tagline{margin-top:6px;font-size:21px;font-weight:700;color:var(--text);background:#fff;border-radius:16px;padding:6px 14px;line-height:1.3;box-shadow:0 6px 16px rgba(70,60,40,.08)}
+#s-team .tf.top{left:1070px;top:180px;margin-left:0;width:620px;flex-direction:row;align-items:center;gap:22px;text-align:left}
+#s-team .tf.top .tf-txt{display:flex;flex-direction:column;align-items:flex-start}
+#s-team .tf.top .p-name{margin-top:0}
+#s-team .tf.bl{left:790px;top:700px}
+#s-team .tf.br{left:1530px;top:700px}
+#s-team .tf.top .tagline{max-width:380px}
+#s-team .dayone{position:absolute;left:70px;top:585px;width:470px;background:#FFF6DC;border-radius:10px;padding:34px 32px 26px;box-shadow:0 14px 32px rgba(70,60,40,.14);transform:rotate(-3deg);z-index:2}
+#s-team .dayone.rv{transform:rotate(-3deg) translateY(24px)}
+#s-team .dayone.rv.in{transform:rotate(-3deg)}
+#s-team .dayone .pin{position:absolute;top:-18px;left:50%;margin-left:-20px;font-size:44px;color:var(--orange-deep)}
+#s-team .dayone small{display:block;margin-bottom:8px;font-family:'Poppins';font-weight:700;font-size:20px;letter-spacing:.06em;text-transform:uppercase;color:var(--orange-ink)}
+#s-team .dayone p{font-family:'Poppins';font-weight:600;font-style:italic;font-size:26px;line-height:1.35;color:var(--green-deeper)}
+#s-team .dayone.today{left:150px;top:815px;width:420px;background:#EAF4DE;z-index:3;transform:rotate(2deg)}
+#s-team .dayone.today.rv{transform:rotate(2deg) translateY(24px)}
+#s-team .dayone.today.rv.in{transform:rotate(2deg)}
+#s-team .dayone.today .pin{color:var(--accent)}
+#s-team .dayone.today small{color:var(--accent)}
+#s-team .dayone.today p{font-style:normal;font-weight:700}
+#s-imagine .head{position:absolute;top:62px;left:0;right:0;text-align:center;transform-origin:50% 0;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+#s-imagine .head .with{font-family:'Poppins';font-weight:700;font-size:60px;margin-bottom:4px;color:var(--orange-ink);letter-spacing:.04em;line-height:1.1}
+#s-imagine .head .with b{color:var(--brand-green);font-weight:800}
+#s-imagine .head h2{font-size:100px;line-height:1.04;color:var(--heading);font-weight:800}
+/* arrival: headline alone, large and centred; first click moves it up and brings in the panels */
+#s-imagine[data-step="0"] .head{transform:translateY(290px) scale(1.15)}
+#s-imagine[data-step="0"] .panel .step{animation:none}
 #s-imagine .panels{position:absolute;top:150px;left:70px;right:70px;bottom:50px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+/* panels drawn at 82% size, below the larger headline */
+#s-imagine .panels{top:388px;bottom:auto;height:830px;transform-origin:50% 0;gap:200px}
+#s-imagine .panels.rv{transform:translateY(24px) scale(.76)}
+#s-imagine .panels.rv.in{transform:scale(.76)}
+#s-imagine .steps{padding-top:22px}
+#s-imagine .tags{padding-bottom:20px}
 .panel{background:#fff;border-radius:34px;box-shadow:0 18px 50px rgba(70,60,40,.1);overflow:hidden;display:flex;flex-direction:column;
   transition:opacity .7s ease,filter .7s ease}
 .panel .visual{height:580px;position:relative;overflow:hidden}
@@ -474,12 +590,13 @@ h1,h2,h3,h4{font-family:'Poppins',sans-serif;color:var(--heading);font-weight:70
 .tags span{font-size:15px;font-weight:800;color:var(--muted);border:1.5px solid var(--sand-2);padding:5px 12px;border-radius:99px}
 .active .panel .step{animation:rise .7s ease both}
 .active .panel .step:nth-of-type(1){animation-delay:.5s}.active .panel .step:nth-of-type(2){animation-delay:1.1s}.active .panel .step:nth-of-type(3){animation-delay:1.7s}
-#s-imagine[data-step="0"] .panel.peter{opacity:.22;filter:grayscale(1)}
-#s-imagine[data-step="0"] .panel.peter .step{animation:none;opacity:.6}
-#s-imagine[data-step="1"] .panel.peter .step{animation:rise .7s ease both}
-#s-imagine[data-step="1"] .panel.peter .step:nth-of-type(1){animation-delay:.4s}
-#s-imagine[data-step="1"] .panel.peter .step:nth-of-type(2){animation-delay:1s}
-#s-imagine[data-step="1"] .panel.peter .step:nth-of-type(3){animation-delay:1.6s}
+#s-imagine .panel.peter{transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+#s-imagine:not([data-step="2"]) .panel.peter{opacity:0;transform:translateY(24px);transition:none}
+#s-imagine:not([data-step="2"]) .panel.peter .step{animation:none;opacity:.6}
+#s-imagine[data-step="2"] .panel.peter .step{animation:rise .7s ease both}
+#s-imagine[data-step="2"] .panel.peter .step:nth-of-type(1){animation-delay:.4s}
+#s-imagine[data-step="2"] .panel.peter .step:nth-of-type(2){animation-delay:1s}
+#s-imagine[data-step="2"] .panel.peter .step:nth-of-type(3){animation-delay:1.6s}
 /* Mark visual */
 .gab-visual .girl-scene{position:absolute;inset:0}
 .gab-visual .fphone{position:absolute;left:330px;top:120px;transform:scale(.72) rotate(-3deg);transform-origin:top left}
@@ -498,7 +615,134 @@ h1,h2,h3,h4{font-family:'Poppins',sans-serif;color:var(--heading);font-weight:70
 .peter-visual .callout .ms{color:var(--nuru);font-size:30px}
 
 /* ---------- SLIDE 7 : technology ---------- */
-#s-tech h2{position:absolute;top:50px;left:0;right:0;text-align:center;font-size:50px}
+#s-tech h2{position:absolute;top:50px;left:0;right:0;text-align:center;font-size:56px}
+#s-reach h2{position:absolute;top:50px;left:0;right:0;text-align:center;font-size:56px}
+#s-reach .rcard.solo{align-items:center;justify-content:center;text-align:center;gap:30px;margin:60px 0}
+#s-reach .ric.big{width:150px;height:150px;border-radius:46px}
+#s-reach .ric.big .ms{font-size:90px}
+#s-reach .stitle{font-family:'Poppins';font-weight:700;font-size:34px;line-height:1.15;color:var(--heading)}
+#s-reach .ob{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+#s-reach .ob-row{display:flex;align-items:center;gap:16px}
+#s-reach .ob-row .av{--size:84px;flex-shrink:0}
+#s-reach .ob-line{position:relative;flex:1;height:10px;background:radial-gradient(circle,var(--c) 4px,transparent 4.5px) 0 50%/26px 10px repeat-x;opacity:.85;animation:obmove .9s linear infinite}
+#s-reach .ob-row.in .ob-line{animation-name:obmovein}
+@keyframes obmove{to{background-position:26px 50%}}
+@keyframes obmovein{to{background-position:-26px 50%}}
+#s-reach .ob-line .dir{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#fff;color:var(--c);border:3px solid var(--c);display:grid;place-items:center;font-size:28px}
+#s-reach .ob-phone{position:relative;width:84px;height:84px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;flex-shrink:0;animation:obbump 1.8s ease-in-out infinite;animation-delay:var(--d)}
+#s-reach .ob-phone .ms{font-size:44px}
+#s-reach .ob-phone::after{content:'';position:absolute;inset:0;border-radius:50%;border:4px solid var(--c);animation:obping 1.8s ease-out infinite;animation-delay:var(--d)}
+@keyframes obping{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+@keyframes obbump{0%,100%{transform:rotate(0)}8%{transform:rotate(-12deg)}16%{transform:rotate(12deg)}24%{transform:rotate(0)}}
+#s-reach .rcards{position:absolute;top:230px;left:200px;right:200px;bottom:190px;display:grid;grid-template-columns:.72fr 1fr .72fr;gap:140px}
+#s-reach .rcard{background:#fff;border-radius:36px;box-shadow:0 18px 48px rgba(70,60,40,.12);padding:34px 28px;display:flex;flex-direction:column;gap:26px}
+#s-reach .rhead{display:flex;align-items:center;gap:18px}
+#s-reach .ric{width:84px;height:84px;border-radius:26px;background:#FFF4E0;display:grid;place-items:center;flex-shrink:0}
+#s-reach .ric .ms{font-size:48px;color:var(--orange-deep)}
+#s-reach .rhead b{font-family:'Poppins';font-weight:700;font-size:31px;line-height:1.15;color:var(--heading)}
+#s-reach .rchips{display:flex;flex-wrap:wrap;gap:10px}
+#s-reach .rchips span{background:var(--cream);border:2px solid var(--line-light);color:var(--orange-ink);font-weight:800;font-size:20px;padding:8px 16px;border-radius:99px}
+#s-reach .rsum{background:var(--cream);border:2px dashed var(--line);border-radius:24px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+#s-reach .rsum em{font-style:normal;display:flex;align-items:center;gap:8px;font-family:'Poppins';font-weight:700;font-size:19px;color:var(--orange-ink)}
+#s-reach .rsum div{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:700;color:var(--text)}
+#s-reach .rsum .ms{font-size:26px;color:var(--orange-deep)}
+#s-reach .rfoot{margin-top:auto;font-family:'Poppins';font-weight:700;font-size:23px;line-height:1.3;color:var(--accent)}
+#s-reach .rchan{display:flex;align-items:center;gap:20px;padding:18px 20px;border-radius:24px;background:var(--cream-light);border:1px solid var(--line-light)}
+#s-reach .ci{width:72px;height:72px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;flex-shrink:0}
+#s-reach .ci .ms{font-size:40px}
+#s-reach .rchan b{display:block;font-family:'Poppins';font-weight:700;font-size:27px;color:var(--heading)}
+#s-reach .rchan small{display:block;font-size:20px;font-weight:700;color:var(--muted);margin-top:2px}
+#s-reach .rout{display:flex;gap:14px;align-items:flex-start}
+#s-reach .rout .av{--size:64px;flex-shrink:0}
+#s-reach .rout > div{background:#fff;border:2px solid color-mix(in srgb,var(--c) 40%,#fff);border-radius:4px 22px 22px 22px;padding:12px 16px;font-size:21px;font-weight:700;line-height:1.3;color:var(--text)}
+#s-reach .rout em{display:block;font-style:normal;font-family:'Poppins';font-weight:700;font-size:17px;color:var(--c);margin-bottom:2px}
+#s-tech .team{position:absolute;left:60px;width:1160px;top:140px;height:580px;transform:scale(1.12);transform-origin:0 0}
+#s-tech .xp{position:absolute;top:0;width:232px;height:520px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transition:opacity .5s ease,filter .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+#s-tech .xp-nia{left:0}#s-tech .xp-josef{left:232px}#s-tech .xp-inua{left:464px}#s-tech .xp-chris{left:696px}#s-tech .xp-team{left:928px}
+#s-tech .xp img{position:absolute;left:50%;top:-30px;height:490px;transform:translateX(-50%)}
+#s-tech .xp .glow{position:absolute;left:50%;top:40px;width:300px;height:420px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,color-mix(in srgb,var(--c) 30%,transparent),transparent 68%);opacity:0;transition:opacity .5s ease}
+#s-tech .xp .agent-chip{position:relative;font-size:22px;flex-direction:column;gap:0;border-radius:22px;padding:6px 14px 8px;text-align:center;line-height:1.1;white-space:nowrap}
+#s-tech .xp .agent-chip small{font-size:15px;line-height:1.15}
+#s-tech .xp-team .hic{position:absolute;top:140px;left:50%;margin-left:-80px;width:160px;height:160px;border-radius:50%;background:var(--orange-deep);color:#fff;display:grid;place-items:center;box-shadow:0 14px 34px rgba(70,60,40,.18)}
+#s-tech .xp-team .hic .ms{font-size:86px}
+#s-tech .kb{position:absolute;left:10px;width:900px;top:538px;padding:6px 0 !important;font-size:20px !important;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 0;border-radius:99px;background:var(--accent-soft);color:var(--green-deeper);font-family:'Poppins';font-weight:700;font-size:22px}
+#s-tech .kb .ms{font-size:30px}
+#s-tech[data-step="2"] .xp:not(.xp-nia):not(.xp-team),#s-tech[data-step="3"] .xp:not(.xp-josef):not(.xp-team),#s-tech[data-step="4"] .xp:not(.xp-chris):not(.xp-team){opacity:.35;filter:grayscale(.7)}
+#s-tech[data-step="2"] .xp-nia .glow,#s-tech[data-step="3"] .xp-josef .glow,#s-tech[data-step="4"] .xp-chris .glow{opacity:1}
+#s-tech .tcards{position:absolute;left:60px;width:1160px;top:862px;bottom:44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#s-tech .tcard{display:grid !important;grid-template-columns:60px 1fr;column-gap:16px;row-gap:6px;align-content:center;padding:16px 22px !important}
+#s-tech .tcard .ic{grid-row:span 3}
+#s-tech .srcs{position:absolute;left:60px;width:1040px;top:830px;height:150px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#s-tech .scard{background:#fff;border-radius:22px;border-top:6px solid var(--c);box-shadow:0 8px 22px rgba(70,60,40,.10);padding:18px 16px;display:flex;gap:10px;align-items:flex-start}
+#s-tech .scard > .ms{font-size:40px;color:var(--c);flex-shrink:0}
+#s-tech .scard b{display:block;font-family:'Poppins';font-weight:700;font-size:21px;line-height:1.15;color:var(--heading)}
+#s-tech .scard small{display:block;font-size:17px;font-weight:700;color:var(--muted);line-height:1.25;margin-top:4px}
+#s-tech svg.feed{position:absolute;left:0;top:0;width:1160px;height:580px;overflow:visible;z-index:3;pointer-events:none}
+#s-tech svg.feed .hub{fill:var(--inua);stroke:#fff;stroke-width:4;transform-box:fill-box;transform-origin:center;animation:hubpulse 1.6s ease-in-out infinite}
+@keyframes hubpulse{50%{transform:scale(1.35)}}
+#s-tech svg.feed path{fill:none;stroke:var(--inua);stroke-width:6;stroke-linecap:round;stroke-dasharray:2 14;opacity:.85;animation:techflow 1.1s linear infinite;transition:opacity .5s ease}
+@keyframes techflow{to{stroke-dashoffset:-32}}
+#s-tech[data-step="2"] svg.feed,#s-tech[data-step="3"] svg.feed,#s-tech[data-step="4"] svg.feed{opacity:.35}
+#s-tech .tcard{background:#fff;border-radius:26px;box-shadow:0 10px 28px rgba(70,60,40,.10);padding:20px 20px 18px;display:flex;flex-direction:column;gap:8px}
+#s-tech .tcard .ic{width:60px;height:60px;border-radius:18px;background:#FFF4E0;display:grid;place-items:center}
+#s-tech .tcard .ic .ms{font-size:34px;color:var(--orange-deep)}
+#s-tech .tcard b{font-family:'Poppins';font-weight:700;font-size:23px;color:var(--heading);line-height:1.15}
+#s-tech .tcard small{font-size:17px;font-weight:700;color:var(--muted);line-height:1.3}
+#s-tech .tcard .chan{display:flex;gap:6px;flex-wrap:wrap}
+#s-tech .tcard .chan span{display:inline-flex;align-items:center;gap:4px;background:var(--accent-soft);color:var(--green-deeper);font-weight:800;font-size:15px;padding:4px 9px;border-radius:99px}
+#s-tech .tcard .chan .ms{font-size:17px}
+#s-tech .obub{display:flex;gap:8px;align-items:flex-start;font-size:15px;font-weight:700;line-height:1.3;color:var(--text)}
+#s-tech .obub .av{--size:38px;flex-shrink:0}
+#s-tech .obub > span:last-child{background:#fff;border:2px solid color-mix(in srgb,var(--c) 35%,#fff);padding:6px 10px;border-radius:4px 16px 16px 16px}
+#s-tech .convo{top:130px;bottom:44px;border-radius:22px;border:1px solid #E8E1D3}
+#s-tech .cv-head{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#fff;border-bottom:1px solid #ECE6DA}
+#s-tech .cv-av{width:50px;height:50px;border-radius:50%;background:#7FB6D9;color:#fff;display:grid;place-items:center;flex-shrink:0}
+#s-tech .cv-av .ms{font-size:32px}
+#s-tech .cv-av.sm{width:38px;height:38px}#s-tech .cv-av.sm .ms{font-size:24px}
+#s-tech .cv-id{flex:1;min-width:0}
+#s-tech .cv-id b{display:block;font-size:20px;font-weight:800;color:#222}
+#s-tech .cv-id small{display:block;font-size:14px;color:#777;font-weight:600}
+#s-tech .cv-mode{display:flex;border:1px solid #E3DCCD;border-radius:99px;padding:3px;gap:2px}
+#s-tech .cv-mode i{font-style:normal;font-size:14px;font-weight:800;color:#888;padding:4px 10px;border-radius:99px}
+#s-tech .cv-mode i.on{background:#C8902A;color:#fff}
+#s-tech .cv-lang{perspective:400px;width:84px;height:38px}
+#s-tech .cv-lang .flip{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,1.6,.5,1)}
+#s-tech .cv-lang .f{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4px;border:1.5px solid #E3C98F;border-radius:99px;background:#FFF8EA;color:#B5761A;font-weight:800;font-size:16px;backface-visibility:hidden}
+#s-tech .cv-lang .f .ms{font-size:18px}
+#s-tech .cv-lang .f.sw{transform:rotateY(180deg);background:#C8902A;color:#fff;border-color:#C8902A}
+#s-tech[data-step="5"] .cv-lang .flip{animation:cvbtn 2.8s ease both}
+#s-tech .cv-body{flex:1;display:flex;flex-direction:column;gap:14px;padding:16px 18px;background-color:#F6F1E6;
+  background-image:radial-gradient(rgba(150,130,90,.10) 1.5px,transparent 1.6px);background-size:22px 22px}
+#s-tech .grp{display:flex;flex-direction:column;gap:14px}
+#s-tech .cm{display:flex;gap:10px;align-items:flex-start}
+#s-tech .cm.inc .b{background:#fff;border-radius:12px;padding:12px 16px 8px;box-shadow:0 2px 8px rgba(70,60,40,.08);max-width:78%}
+#s-tech .cm.out{justify-content:flex-start}
+#s-tech .cm.out .av{--size:46px;flex-shrink:0}
+#s-tech .cm.out .b{flex:1}
+#s-tech .cm.out .b{background:#E2EEDD;border-radius:12px;padding:12px 16px 8px;max-width:92%;box-shadow:0 2px 8px rgba(70,60,40,.06)}
+#s-tech .tx{display:grid;font-size:21px;font-weight:600;line-height:1.35;color:#222}
+#s-tech .tx > span{grid-area:1/1}
+#s-tech .tx .sw{opacity:0}
+#s-tech .cm time{display:block;font-size:13px;color:#8A8A8A;margin-top:4px;font-style:normal;font-weight:600}
+#s-tech .cm.out .ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+#s-tech .cm.out time{margin:0;display:flex;align-items:center;gap:4px}
+#s-tech .cm.out time .ms{font-size:17px;color:#7C8B9C}
+#s-tech .cm .ai{font-size:13px;font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff);padding:3px 9px;border-radius:6px}
+#s-tech .cm .src{display:flex;width:max-content;align-items:center;gap:5px;margin-top:8px;background:#fff;color:var(--green-deeper);font-size:14px;font-weight:800;padding:3px 10px;border-radius:99px}
+#s-tech .cm .src .ms{font-size:17px}
+#s-tech .cm .ok{display:inline-flex;align-items:center;gap:4px;margin-top:6px;color:var(--accent);font-weight:800;font-size:19px}
+#s-tech .cm .ok .ms{font-size:22px}
+#s-tech .cm .ok .tx{font-size:19px;font-weight:800;color:var(--accent)}
+#s-tech .stamp{align-self:center;display:inline-flex;align-items:center;gap:8px;margin-top:auto;background:var(--orange-deep);color:#fff;font-family:'Poppins';font-weight:700;font-size:18px;padding:7px 20px;border-radius:99px}
+#s-tech .stamp .ms{font-size:24px}
+/* last click: flip to Kiswahili, hold 2s, flip back to English */
+#s-tech[data-step="5"] .cm .b{animation:cvflip 2.8s ease both}
+#s-tech[data-step="5"] .tx .en{animation:cvhide 2.8s step-end both}
+#s-tech[data-step="5"] .tx .sw{animation:cvshow 2.8s step-end both}
+@keyframes cvflip{0%{transform:rotateX(0)}14%{transform:rotateX(90deg)}29%,71%{transform:rotateX(0)}86%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+@keyframes cvhide{0%{opacity:1}14%{opacity:0}86%,100%{opacity:1}}
+@keyframes cvshow{0%{opacity:0}14%{opacity:1}86%,100%{opacity:0}}
+@keyframes cvbtn{0%{transform:rotateY(0)}29%,71%{transform:rotateY(180deg)}100%{transform:rotateY(0)}}
 .tech-hero{position:absolute;left:420px;width:430px;bottom:0;height:900px}
 .tech-hero::before{content:'';position:absolute;left:50%;top:48%;width:520px;height:520px;transform:translate(-50%,-50%);border-radius:50%;
   background:radial-gradient(circle,rgba(242,165,26,.24),rgba(94,158,47,.12) 45%,rgba(94,158,47,0) 68%)}
@@ -564,7 +808,22 @@ h1,h2,h3,h4{font-family:'Poppins',sans-serif;color:var(--heading);font-weight:70
 
 /* ---------- SLIDE 7c : dashboard ---------- */
 #s-dash h2{position:absolute;top:50px;left:0;right:0;text-align:center;font-size:50px}
-.feeders{position:absolute;left:150px;top:250px;display:flex;flex-direction:column;gap:44px;z-index:2}
+#s-dash .dash{left:660px;right:auto;width:1320px;top:150px;bottom:auto;height:840px;scale:.9;transform-origin:0 0}
+#s-dash .dash-note{right:90px}
+#s-dash svg.flow g{transition:opacity .6s ease}
+#s-dash svg.flow g.via{opacity:.85}
+#s-dash .analyst{position:absolute;inset:0;pointer-events:none;z-index:1}
+#s-dash .analyst img{position:absolute;left:33px;top:210px;height:760px}
+#s-dash .hubsvg{position:absolute;inset:0;width:100%;height:100%}
+#s-dash .hubsvg .hub{fill:var(--inua);stroke:#fff;stroke-width:4;transform-box:fill-box;transform-origin:center;animation:hubpulse 1.6s ease-in-out infinite}
+#s-dash .analyst .agent-chip{position:absolute;left:413px;top:948px;transform:translateX(-50%);flex-direction:column;gap:0;border-radius:22px;padding:6px 16px 8px;text-align:center;line-height:1.1;font-size:24px;white-space:nowrap}
+#s-dash .analyst .agent-chip small{font-size:16px}
+#s-dash .ins-bubble{position:absolute;left:250px;top:140px;width:330px;display:flex;gap:12px;align-items:center;background:#fff;border-radius:22px;border-top:6px solid var(--inua);box-shadow:0 12px 30px rgba(70,60,40,.14);padding:14px 18px}
+#s-dash .ins-bubble::after{content:'';position:absolute;left:150px;bottom:-14px;border:14px solid transparent;border-bottom:0;border-top-color:#fff}
+#s-dash .ins-bubble > .ms{font-size:40px;color:var(--inua)}
+#s-dash .ins-bubble b{display:block;font-family:'Poppins';font-weight:700;font-size:22px;color:var(--heading)}
+#s-dash .ins-bubble small{display:block;font-size:17px;font-weight:700;color:var(--muted);line-height:1.25}
+.feeders{position:absolute;left:70px;top:250px;display:flex;flex-direction:column;gap:44px;z-index:2}
 .feed{position:relative}
 .feed .av{--size:96px;display:block}
 .feed .ch{position:absolute;right:-10px;bottom:-4px;width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;border:3px solid #fff}
@@ -705,7 +964,70 @@ h1,h2,h3,h4{font-family:'Poppins',sans-serif;color:var(--heading);font-weight:70
 #s-innov .ftr .ms{color:var(--orange-deep);font-size:30px}
 #s-innov .ftr b{color:var(--green-deeper);font-weight:800}
 #s-innov .ft-src{margin-top:10px;font-size:15px;color:var(--muted)}
-#s-innov h2{position:absolute;top:70px;left:0;right:0;text-align:center;font-size:48px}
+#s-innov h2{position:absolute;top:50px;left:0;right:0;text-align:center;font-size:56px}
+#s-innov .matrix .q .lack{margin-top:10px;font-size:19px;font-weight:800;color:var(--orange-ink);background:#FFF1DC;padding:5px 14px;border-radius:99px}
+#s-innov .matrix .q.others{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:22px}
+#s-innov .oc{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line-light);border-radius:22px;padding:16px 18px;box-shadow:0 8px 20px rgba(70,60,40,.08);text-align:left}
+#s-innov .oc > .ms{font-size:46px;color:var(--accent);flex-shrink:0}
+#s-innov .oc b{display:block;font-family:'Poppins';font-weight:700;font-size:24px;color:var(--heading)}
+#s-innov .oc .lack{display:inline-block;margin-top:6px;font-size:17px;font-weight:800;color:var(--orange-ink);background:#FFF1DC;padding:4px 12px;border-radius:99px}
+#s-innov .say{top:190px}
+#s-innov .matrix .q.others .lacks{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:10px}
+#s-innov .matrix .q.others .lacks .lack{margin-top:0;font-size:17px}
+#s-innov .matrix .q .ic.duo{width:150px;border-radius:60px;gap:6px;display:flex;justify-content:center;align-items:center}
+#s-innov .matrix .q .ic.duo .ms{font-size:52px}
+#s-innov .closer{font-size:28px !important;padding:22px 28px !important;gap:18px !important;text-wrap:balance}
+#s-innov .closer .ms{font-size:46px !important}
+#s-innov .was{position:relative;display:inline-block;text-decoration:none !important}
+#s-innov .was::after{content:'';position:absolute;left:0;top:54%;height:5px;width:100%;background:rgba(236,138,28,.85);border-radius:3px;transform:scaleX(0);transform-origin:0 50%;transition:transform .6s ease .2s}
+#s-innov[data-step="1"] .was::after,#s-innov[data-step="2"] .was::after,#s-innov[data-step="3"] .was::after{transform:scaleX(1)}
+#s-innov[data-step="1"] .say .was,#s-innov[data-step="2"] .say .was,#s-innov[data-step="3"] .say .was{color:var(--muted)}
+#s-innov .say .was{color:var(--heading);transition:color .6s ease}
+#s-innov .oc.voice,#s-innov .oc.bots{position:absolute;z-index:3;padding:12px 16px;gap:12px}
+#s-innov .oc.voice{left:128px;top:292px;width:330px}
+#s-innov .oc.bots{left:352px;top:396px;width:285px}
+#s-innov .oc.voice > .ms,#s-innov .oc.bots > .ms{font-size:38px}
+#s-innov .oc.voice b,#s-innov .oc.bots b{font-size:21px}
+#s-innov .oc.voice .lack,#s-innov .oc.bots .lack{font-size:15px;margin-top:4px}
+#s-innov .closer{margin-top:22px;display:flex;align-items:center;gap:14px;background:var(--green-deeper);color:#fff;font-family:'Poppins';font-weight:700;font-size:23px;line-height:1.3;padding:16px 22px;border-radius:22px}
+#s-innov .closer .ms{font-size:36px;color:#FBD28E;flex-shrink:0}
+#s-model h2{position:absolute;top:50px;left:0;right:0;text-align:center;font-size:56px}
+#s-model .wegrow{position:absolute;left:0;right:0;top:935px;text-align:center;font-family:'Poppins';font-weight:800;font-size:46px;color:var(--orange-deep);transition-delay:.5s}
+#s-model .msteps{height:500px !important;top:190px !important}
+#s-model .mstep{justify-content:center}
+#s-model .over{margin:14px 0 0 !important}
+#s-model .sizes{margin-top:18px !important}
+#s-model .mbottom{top:740px !important;height:170px !important;grid-template-columns:1fr !important}
+#s-model .free2{font-size:50px !important;gap:26px !important;background:#E2EFD3 !important;box-shadow:0 12px 32px rgba(70,60,40,.08)}
+#s-model .free2 .ms{font-size:72px !important}
+#s-model .msteps{position:absolute;top:180px;left:90px;right:90px;height:580px;display:grid;grid-template-columns:1fr 80px 1fr 80px 1fr;align-items:stretch}
+#s-model .mstep{position:relative;background:#fff;border-radius:34px;box-shadow:0 18px 48px rgba(70,60,40,.12);padding:36px 30px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+#s-model .mnum{position:absolute;top:20px;left:22px;width:44px;height:44px;border-radius:50%;background:var(--orange-deep);color:#fff;display:grid;place-items:center;font-family:'Poppins';font-weight:800;font-size:22px}
+#s-model .mic{width:110px;height:110px;border-radius:32px;background:#FFF4E0;display:grid;place-items:center;margin-bottom:6px}
+#s-model .mic .ms{font-size:62px;color:var(--orange-deep)}
+#s-model .mstep b{font-family:'Poppins';font-weight:700;font-size:36px;color:var(--heading);line-height:1.1}
+#s-model .mstep small{font-size:22px;font-weight:700;color:var(--muted)}
+#s-model .scope{margin-top:auto;display:flex;flex-direction:column;gap:10px;width:100%}
+#s-model .scope > span,#s-model .bundle > span{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--cream-light);border:1px solid var(--line-light);border-radius:16px;padding:10px 14px;font-size:22px;font-weight:800;color:var(--green-deeper)}
+#s-model .scope .ms,#s-model .bundle .ms{font-size:28px;color:var(--accent)}
+#s-model .bundle{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
+#s-model .bundle > span{flex:1}
+#s-model .bundle i{font-style:normal;font-family:'Poppins';font-weight:800;font-size:32px;color:var(--orange-deep)}
+#s-model .over{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:700;color:var(--muted);margin-top:10px;margin-bottom:auto}
+#s-model .over .ms{font-size:24px;color:var(--orange-deep)}
+#s-model .sizes{margin-top:auto;display:flex;align-items:flex-end;justify-content:center;gap:20px;height:170px}
+#s-model .sizes i{width:78px;height:var(--h);border-radius:16px 16px 6px 6px;background:linear-gradient(180deg,var(--accent),var(--green-deeper));color:#fff;font-style:normal;font-family:'Poppins';font-weight:800;font-size:26px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px}
+#s-model .mstep.in .sizes i{animation:rise .7s ease both}
+#s-model .mstep.in .sizes i:nth-child(2){animation-delay:.2s}#s-model .mstep.in .sizes i:nth-child(3){animation-delay:.4s}
+#s-model .marrow{align-self:center;justify-self:center;font-size:60px;color:var(--orange-deep)}
+#s-model .mbottom{position:absolute;left:90px;right:90px;top:800px;height:180px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+#s-model .free2{display:flex;align-items:center;justify-content:center;gap:18px;background:var(--accent-soft);border-radius:30px;font-family:'Poppins';font-weight:700;font-size:36px;color:var(--green-deeper);padding:0 30px}
+#s-model .free2 .ms{font-size:54px;color:var(--accent)}
+#s-model .aid{display:flex;align-items:center;gap:28px;background:#fff;border-radius:30px;border-left:10px solid var(--orange-deep);box-shadow:0 12px 32px rgba(70,60,40,.10);padding:20px 34px}
+#s-model .aid b{font-family:'Poppins';font-weight:800;font-size:84px;color:var(--orange-deep);line-height:1}
+#s-model .aid strong{display:block;font-family:'Poppins';font-weight:700;font-size:30px;color:var(--heading)}
+#s-model .aid small{display:block;font-size:22px;font-weight:700;color:var(--muted)}
+#s-model .aid em{display:block;font-style:normal;font-size:15px;color:var(--muted);margin-top:8px}
 
 /* ---------- competition ---------- */
 #s-comp h2{position:absolute;top:50px;left:0;right:0;text-align:center;font-size:50px}
@@ -734,6 +1056,32 @@ h1,h2,h3,h4{font-family:'Poppins',sans-serif;color:var(--heading);font-weight:70
 
 /* ---------- where we work ---------- */
 #s-where h2{position:absolute;top:50px;left:0;right:0;text-align:center;font-size:50px}
+#s-where .map-wrap{left:-20px;top:150px;width:820px;height:893px}
+#s-where .client-card{left:850px;right:80px;top:300px;bottom:auto;justify-content:center;gap:44px;padding-top:60px;padding-bottom:60px}
+#s-where .cc-amara li{font-size:25px !important}
+#s-where .cc-amara li .ms{width:50px !important;height:50px !important;font-size:28px !important}
+#s-where .cc-amara .agent-chip{font-size:30px !important}
+#s-where .cc-amara .agent-chip small{font-size:21px !important}
+#s-where .cc-ai{font-size:21px !important}
+#s-where .cc-amara img{height:440px !important}
+#s-where .mpin.small i{left:-8px;top:-8px;width:16px;height:16px;border-width:3px}
+#s-where .mpin.small span{right:16px;top:4px}
+#s-where .cc-top{justify-content:flex-start;gap:22px}
+#s-where .cc-fund b{font-size:38px}
+#s-where .cc-fund small{font-size:24px}
+#s-where .cc-tag{font-size:22px;padding:10px 20px}
+#s-where .cc-num b{font-size:160px}
+#s-where .cc-num span{font-size:40px}
+#s-where .cc-countries > span{font-size:23px;padding:9px 18px}
+#s-where .cc-amara{height:420px;align-items:stretch;padding:0 26px 0 0}
+#s-where .cc-amara img{height:420px;align-self:flex-end;margin:0 -125px -6px -95px}
+#s-where .cc-amara > div{align-self:center;padding:0}
+#s-where .cc-amara .agent-chip{font-size:28px;padding:8px 20px}
+#s-where .cc-amara .agent-chip small{font-size:19px}
+#s-where .cc-amara ul{gap:14px;margin-top:18px}
+#s-where .cc-amara li{font-size:22px;line-height:1.25}
+#s-where .cc-amara li .ms{width:46px;height:46px;font-size:26px}
+#s-where .cc-ai{font-family:'Poppins';font-weight:700;font-size:19px;letter-spacing:.06em;text-transform:uppercase;color:var(--orange-ink);margin-bottom:6px}
 .map-wrap{position:absolute;left:60px;top:120px;width:880px;height:958px}
 .map-wrap img{width:100%;height:100%;display:block}
 .mpin{position:absolute;width:0;height:0}
@@ -823,6 +1171,163 @@ h1,h2,h3,h4{font-family:'Poppins',sans-serif;color:var(--heading);font-weight:70
 #notes-panel .flag{color:#E8C08F;font-size:16px}
 #counter{position:fixed;right:18px;bottom:14px;color:rgba(255,255,255,.5);font:700 13px Nunito,sans-serif;z-index:55;display:none}
 body.show-counter #counter{display:block}
+/* per-slide number badge (working aid) — press C to hide/show */
+.slide-num{position:absolute;right:28px;bottom:22px;z-index:40;min-width:44px;height:44px;padding:0 12px;border-radius:999px;
+  display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;
+  font:800 22px Nunito,sans-serif;pointer-events:none}
+body.hide-slide-num .slide-num{display:none}
+
+/* slide 6: stat column + takeaway, matrix with apps -> ? */
+#s-problem .chip b{min-width:170px}
+#s-problem .take{margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--orange-soft);border:2px solid var(--orange);border-radius:26px;padding:8px 34px}
+#s-problem .take .tk{display:flex;flex-direction:column;align-items:center;gap:4px}
+#s-problem .take small{font-family:'Poppins';font-weight:700;font-size:19px;color:var(--heading);white-space:nowrap}
+#s-problem .take .op{font-family:'Poppins';font-weight:800;font-size:44px;color:var(--orange-deep);line-height:1}
+#s-problem .take .pic{position:relative;height:56px;display:flex;align-items:flex-end}
+#s-problem .take .pic .ms{font-size:56px;color:var(--heading);line-height:1}
+#s-problem .take .coin{position:absolute;right:-8px;bottom:4px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFE08A,#E3A21A);border:2px solid #B67A06}
+#s-problem .take .dots{display:grid;grid-template-columns:repeat(18,11px);gap:4px;height:56px;align-content:center}
+#s-problem .take .dots i{width:11px;height:11px;border-radius:50%;background:var(--heading);opacity:.85}
+#s-problem .take.in .dots i{animation:dotIn .25s ease both;animation-delay:calc(.3s + var(--i) * .018s)}
+@keyframes dotIn{from{opacity:0;transform:scale(.2)}to{opacity:.85;transform:scale(1)}}
+#s-problem .take .stack{position:relative;width:60px;height:56px}
+#s-problem .take .stack i{position:absolute;left:0;width:60px;height:16px;border-radius:50%;background:radial-gradient(ellipse at 40% 35%,#FFE08A,#E3A21A 70%);border:2px solid #B67A06;bottom:calc(var(--i) * 6px)}
+#s-problem .take.in .stack i{animation:coinIn .3s ease both;animation-delay:calc(1.6s + var(--i) * .12s)}
+@keyframes coinIn{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+#s-problem .matrix .q{flex-direction:column;justify-content:center;align-items:center;gap:12px;text-align:center}
+#s-problem .matrix .q .lack{font-size:21px;font-weight:800;color:var(--orange-ink);background:#FFF1DC;padding:5px 16px;border-radius:99px}
+#s-problem .matrix .tr{position:relative}
+#s-problem .matrix .tr > .q{position:absolute;inset:0}
+#s-problem .matrix .q.apps::after{content:'';position:absolute;left:12%;right:12%;top:50%;height:6px;border-radius:6px;background:var(--orange-deep);transform:rotate(-24deg) scaleX(0);transition:transform .5s ease .5s}
+#s-problem .matrix .q.apps.in::after{transform:rotate(-24deg) scaleX(1)}
+#s-problem[data-step="5"] .matrix .q.apps{opacity:0;transition:opacity .4s ease}
+
+/* slide 8 (s-reach): handover note + real phones */
+#s-reach .cap{font-family:'Poppins';font-weight:700;font-size:32px;line-height:1.15;color:var(--heading);text-align:center}
+#s-reach .av-mini{display:inline-block;width:34px;height:34px;border-radius:50%;background:#fff var(--img) 50% 6%/260% auto no-repeat;border:2px solid #fff;flex-shrink:0}
+#s-reach .hand{position:absolute;left:110px;top:215px;width:470px;display:flex;flex-direction:column;align-items:center;gap:18px}
+#s-reach .note{width:400px;background:#FFF6DC;border-radius:10px;padding:22px 26px;box-shadow:0 14px 32px rgba(70,60,40,.14);transform:rotate(-2deg);display:flex;flex-direction:column;gap:8px}
+#s-reach .note .nh{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;color:var(--muted)}
+#s-reach .note .nh b{color:var(--chris)}
+#s-reach .note .nn{font-family:'Poppins';font-size:27px;color:var(--heading)}
+#s-reach .note .nl{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:700;color:var(--text)}
+#s-reach .note .nl .ms{font-size:26px;color:var(--accent)}
+#s-reach .harrow{font-size:54px;color:var(--orange-deep);margin:-6px 0}
+#s-reach .staff{display:flex;align-items:center;gap:18px}
+#s-reach .staff img{width:130px;height:130px;border-radius:50%;object-fit:cover;border:6px solid #fff;box-shadow:0 10px 26px rgba(70,60,40,.16)}
+#s-reach .staff b{display:block;font-family:'Poppins';font-size:27px;color:var(--heading)}
+#s-reach .staff small{display:block;font-size:20px;font-weight:700;color:var(--muted)}
+#s-reach .chan{position:absolute;left:700px;right:100px;top:215px;display:flex;flex-direction:column;align-items:center;gap:26px}
+#s-reach .phones{display:flex;gap:90px;align-items:flex-start}
+#s-reach .pcol{position:relative;display:flex;flex-direction:column;align-items:center;width:250px}
+#s-reach .pcol .fphone{transform:none}
+#s-reach .pl{margin-top:18px;font-family:'Poppins';font-size:28px;color:var(--heading)}
+#s-reach .ps{font-size:20px;font-weight:700;color:var(--muted)}
+#s-reach .sphone{width:250px;height:470px;border-radius:40px;background:linear-gradient(160deg,#3A3836,#1E1D1C);padding:12px;box-shadow:0 24px 50px rgba(40,30,20,.28)}
+#s-reach .sp-screen{height:100%;border-radius:30px;background:#ECE5DD;overflow:hidden;display:flex;flex-direction:column}
+#s-reach .sp-top{background:#075E54;color:#fff;padding:26px 12px 12px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+#s-reach .sp-body{flex:1;display:flex;flex-direction:column;gap:10px;padding:14px 10px}
+#s-reach .b{max-width:86%;padding:8px 10px;border-radius:10px;font-size:15px;font-weight:600;line-height:1.3;color:#222;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+#s-reach .b.in{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+#s-reach .b.out{background:#DCF8C6;align-self:flex-end;border-top-right-radius:2px}
+#s-reach .b .pic{display:block;width:150px;height:100px;border-radius:6px;margin-bottom:6px;object-fit:cover}
+#s-reach .fp-sms{background:#DCE6D6;align-items:flex-start;justify-content:flex-start;padding:16px 16px;color:#1f2a1c;gap:6px}
+#s-reach .fp-sms small{font-size:14px;font-weight:800;opacity:.7}
+#s-reach .fp-sms p{font-size:15px;font-weight:700;line-height:1.3;text-align:left}
+#s-reach .dirb{position:absolute;top:-40px;right:-34px;width:auto;height:auto;line-height:1;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;padding:9px 16px !important;border-radius:99px;font-weight:800;font-size:19px;color:#fff;box-shadow:0 8px 20px rgba(40,30,20,.2);z-index:3}
+#s-reach .dirb .ms{font-size:24px}
+#s-reach .dirb.d-in{background:var(--accent)}
+#s-reach .dirb.d-out{background:var(--orange-deep)}
+#s-reach .inout{position:absolute;left:700px;right:100px;bottom:96px;display:flex;justify-content:center;align-items:center;gap:12px;font-family:'Poppins';font-weight:700;font-size:28px;color:var(--heading)}
+#s-reach .inout .ms{font-size:40px;color:var(--orange-deep)}
+
+/* slide 11: apps in the top-right cell, struck out, then replaced by iNua */
+#s-innov .matrix .q.dim{visibility:hidden}
+#s-innov .matrix .tr{position:relative}
+#s-innov .matrix .tr > .q{position:absolute;inset:0}
+#s-innov .matrix .q.apps{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;text-align:center}
+#s-innov .matrix .q.apps::after{content:'';position:absolute;left:12%;right:12%;top:50%;height:7px;border-radius:7px;background:var(--orange-deep);transform:rotate(-24deg) scaleX(0);transition:transform .5s ease .5s}
+#s-innov .matrix .q.apps.in::after{transform:rotate(-24deg) scaleX(1)}
+#s-innov:not([data-step="0"]) .matrix .q.apps{opacity:0;transition:opacity .4s ease}
+
+/* slide 12 v3: cycle left, pricing + growth right */
+#s-model .msub{position:absolute;top:128px;left:0;right:0;text-align:center;font-family:'Poppins';font-weight:700;font-size:26px;letter-spacing:.08em;text-transform:uppercase;color:var(--orange-ink)}
+#s-model .mright{position:absolute;left:1000px;right:90px;top:215px;display:flex;flex-direction:column;gap:16px}
+#s-model .prow{display:flex;justify-content:center;align-items:stretch}
+#s-model .prow .pcard{min-width:380px}
+#s-model .pcard{width:auto;height:auto;overflow:visible;min-width:0;position:relative;background:#fff;border-radius:26px;box-shadow:0 14px 36px rgba(70,60,40,.12);padding:22px 16px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+#s-model .pnum{position:absolute;top:12px;left:14px;width:34px;height:34px;border-radius:50%;background:var(--orange-deep);color:#fff;display:grid;place-items:center;font-family:'Poppins';font-weight:800;font-size:18px}
+#s-model .pcard .pic{width:76px;height:76px;border-radius:22px;background:#FFF4E0;display:grid;place-items:center}
+#s-model .pcard .pic .ms{font-size:44px;color:var(--orange-deep)}
+#s-model .pcard b{font-family:'Poppins';font-weight:700;font-size:25px;line-height:1.1;color:var(--heading)}
+#s-model .pcard small{font-size:18px;font-weight:700;line-height:1.25;color:var(--muted)}
+#s-model .parr{align-self:center;justify-self:center;font-size:40px;color:var(--orange-deep)}
+#s-model .wegrow2{margin:14px 0 6px;text-align:center;font-family:'Poppins';font-weight:800;font-size:58px;line-height:1.1;color:var(--orange-deep);transition-delay:.2s}
+#s-model .mright .wr-h{font-size:21px}
+#s-model .mright .lever{padding:12px 22px}
+#s-model .mright .lever .lic{width:70px;height:70px}
+#s-model .mright .lever .lic .ms{font-size:40px}
+#s-model .mright .lever b{font-size:28px}
+#s-model .mright .lever small{font-size:19px}
+
+/* slide 12: cycle on click 4, clockwise, 1.5s between bubbles */
+#s-model .cyc{transition:opacity .6s ease}
+#s-model:not([data-step="1"]) .cyc{opacity:0}
+#s-model[data-step="1"] .cyc{opacity:1;animation:none}
+@keyframes cycIn{from{opacity:0}to{opacity:1}}
+@keyframes cycPop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+
+/* slide 14 v3: no quote, no logo; bigger Michal on top */
+#s-team .tf.top{left:1010px;top:170px;width:700px}
+#s-team .tf.top .p-photo{--ps:260px;border-width:8px}
+#s-team .tf.top .p-name{font-size:54px}
+#s-team .tf.top .tagline{font-size:26px;padding:8px 18px}
+#s-team .tf.bl{left:900px;top:560px}
+#s-team .tf.br{left:1560px;top:560px}
+#s-team .tf .tagline{font-size:24px}
+#s-team .dayone{top:250px}
+#s-team .dayone.today{top:500px}
+
+/* ===== VIDEO-CONFERENCE COPY: keep the top-right corner free for the presenter circle (≈280px, 30px in) ===== */
+/* 3 Alex: stats and leads start below the circle */
+#s-peter .peter-top{margin-top:80px}
+/* 4 cards start below the circle */
+#s-who .tiles{top:325px}
+/* 8 smaller, closer team; plainer boxes; conversation pulled left */
+#s-tech .team{transform:none;width:1000px;top:150px}
+#s-tech .xp{width:200px}
+#s-tech .xp-nia{left:0}#s-tech .xp-josef{left:200px}#s-tech .xp-inua{left:400px}#s-tech .xp-chris{left:600px}
+#s-tech svg.feed{width:1000px}
+#s-tech .kb{left:0;width:800px}
+#s-tech .srcs{top:760px;width:800px;height:auto;gap:10px}
+#s-tech .scard{padding:12px 14px}
+#s-tech .scard > .ms{display:none}
+#s-tech .convo{left:900px;right:auto;width:640px}
+/* 10 dashboard smaller and closer to iNua */
+#s-dash .dash{left:575px;top:200px;scale:.78}
+/* 11 first line a little smaller */
+#s-innov .say .was{font-size:33px}
+/* 12 right column starts below the circle */
+#s-model .mright{top:325px;gap:12px}
+#s-model .wegrow2{font-size:50px;margin:8px 0 2px}
+/* 13 smaller card headline */
+#s-where .cc-fund b{font-size:27px}
+#s-where .client-card{top:340px}
+/* 15 beekeeper photo starts lower, bottom stays in line */
+#s-close .mosaic .mtile.tall:nth-child(4){margin-top:290px}
+/* 8 phones start below the presenter circle */
+#s-reach .chan{top:262px}
+#s-reach .inout{bottom:70px}
+/* faint guide for where the presenter circle sits */
+.cam-guide{position:absolute;right:30px;top:30px;width:280px;height:280px;border-radius:50%;border:5px solid rgba(214,60,50,.28);pointer-events:none;z-index:45}
+/* team v4: founders in one row, same size */
+#s-team .tf.top,#s-team .tf.bl,#s-team .tf.br{top:400px;width:340px;margin-left:-170px;flex-direction:column;align-items:center;gap:0;text-align:center}
+#s-team .tf.top{left:590px}#s-team .tf.bl{left:960px}#s-team .tf.br{left:1330px}
+#s-team .tf .p-photo,#s-team .tf.top .p-photo{--ps:230px;border-width:7px}
+#s-team .tf .p-name,#s-team .tf.top .p-name{font-size:42px;margin-top:12px}
+#s-team .tf.top .tf-txt{align-items:center}
+#s-team .tf .tagline,#s-team .tf.top .tagline{font-size:24px;padding:6px 14px;max-width:none}
+#s-team .dayone{top:380px}
 </style>
 </head>
 <body>
@@ -833,8 +1338,7 @@ body.show-counter #counter{display:block}
   <div class="center">
     <span class="pill a-rise"><span class="ms">emoji_events</span>Pears Challenge 2026 · East Africa</span>
     <img class="big-logo a-rise" style="--d:.15s" src="images/brand/inua_logo.png" alt="iNua Technologies">
-    <h1 class="a-rise" style="--d:.3s">AI experts that talk with rural communities</h1>
-    <div class="sub a-rise" style="--d:.45s"><span>On any phone</span><i class="dot"></i><span>In local languages</span><i class="dot"></i><span>24/7</span></div>
+    <h1 class="a-rise" style="--d:.3s">Putting the right expert within everyone's reach</h1>
     <div class="team-heads a-rise" style="--d:.6s">
       <i style="--img:url('images/agents/baraka.png');--z:1"></i>
       <i style="--img:url('images/agents/nuru.png');--z:2"></i>
@@ -855,7 +1359,7 @@ body.show-counter #counter{display:block}
 </section>
 
 <!-- ============ 1 · EMMANUEL ============ -->
-<section class="slide" id="s-emmanuel">
+<section class="slide" id="s-emmanuel" data-steps="3">
   <div class="half left">
     <div class="girl-scene" data-mood="night" data-girl-x="0.32"></div>
     <div class="fphone seq-missed a-rise" style="--d:.3s">
@@ -869,13 +1373,13 @@ body.show-counter #counter{display:block}
     <div class="tag-illustrative"><span class="ms" style="font-size:18px">info</span>Illustrative story</div>
   </div>
   <div class="half right">
-    <div class="person a-rise" data-person="emmanuel" style="--d:.2s"></div>
-    <div class="stat">
-      <div class="num a-pop" style="--d:.6s">60%</div>
-      <div class="num-label a-rise" style="--d:.8s">of calls answered</div>
+    <div class="person rv" data-at="2" data-person="emmanuel"></div>
+    <div class="stat rv" data-at="1">
+      <div class="num a-pop" style="--d:.1s">60%</div>
+      <div class="num-label a-rise" style="--d:.3s">of calls answered</div>
       <div class="phones" id="phones10"></div>
     </div>
-    <div class="source a-fade" style="--d:1.6s"><b>Source:</b> <span data-org="emmanuel">A child helpline</span>, organisation-reported (first half of 2026)</div>
+    <div class="source rv" data-at="1"><b>Source:</b> <span data-org="emmanuel">A child helpline</span>, organisation-reported (first half of 2026)</div>
   </div>
   <img class="logo-corner on-dark" src="images/brand/inua_logo.png" alt="">
   <div class="notes">
@@ -883,29 +1387,30 @@ body.show-counter #counter{display:block}
     <p>Mark manages that helpline, and he lives this reality every day. With today's team and setup, about four in ten calls go unanswered. How quickly his team picks up, and how many calls they miss in a day, are among their primary KPIs, because they decide whether a girl like her gets help.</p>
     <p>And you never know which missed call was the emergency, because no one picked it up. One missed emergency is one too many. And they can only answer as many calls as they have people free to take them</p>
     <p class="flag">⚑ In the Oct 27 call, Mark said his team's deep dive traced most missed calls to one mobile network provider's outages, not to counsellor availability. Confirm the cause with him before saying "as many calls as they have people free".</p>
+    <p class="flag">⚑ On-screen quote is verbatim from the helpline M&amp;E lead (call, Nov 3), trimmed only with "…".</p>
     <p class="flag">⚑ "Mark knows her well" makes the child sound real. The screen says "Illustrative story"; consider saying it aloud too.</p>
   </div>
 </section>
 
 <!-- ============ 2 · PETER ============ -->
-<section class="slide" id="s-peter">
+<section class="slide" id="s-peter" data-steps="3">
   <div class="half left">
     <img class="photo-fill" src="images/photos/farmer_advisory.jpg" alt="A farmer holding a basic phone in her field">
     <div class="thought a-pop" style="--d:.5s"><span class="ms">solar_power</span><span class="q">?</span></div>
     <div class="tag-illustrative"><span class="ms" style="font-size:18px">info</span>Illustrative story</div>
   </div>
   <div class="half right">
-    <div class="person a-rise" data-person="peter" style="--d:.2s"></div>
-    <div class="peter-top">
-      <div class="agents-row a-rise" style="--d:.4s">
+    <div class="person rv" data-at="0" data-person="peter"></div>
+    <div class="peter-top rv" data-at="1">
+      <div class="agents-row a-rise" style="--d:.1s">
         <span class="ms">headset_mic</span><div class="big-n">60</div><div class="big-l">call-centre<br>agents</div>
       </div>
-      <div class="cust a-rise" style="--d:.6s">
+      <div class="cust a-rise" style="--d:.3s">
         <div class="dotfield small" id="dots-cust"></div>
         <div class="lg"><b>50–60k</b>customers</div>
       </div>
     </div>
-    <div class="leads-box a-rise" style="--d:1s">
+    <div class="leads-box rv" data-at="2">
       <div class="leads-head">
         <span class="chip"><span class="ms">database</span>Already in their system</span>
         <span class="idle"><span class="ms">hourglass_empty</span>No one is calling them</span>
@@ -913,7 +1418,8 @@ body.show-counter #counter{display:block}
       <div class="dotfield" id="dots-leads"></div>
       <div class="leads-n"><b>250,000</b> existing leads</div>
     </div>
-    <div class="source a-fade" style="--d:1.6s"><b>Source:</b> <span data-org="peter">A solar irrigation company</span>, organisation-reported (call, Aug 2026) · each dot ≈ 1,000 people</div>
+    <q class="story-q rv" data-at="2">What are you struggling with?… The word that we've been using is customer intimacy.</q>
+    <div class="source rv" data-at="1"><b>Source:</b> <span data-org="peter">A solar irrigation company</span>, organisation-reported (call, Aug 2026) · each dot ≈ 1,000 people</div>
   </div>
   <img class="logo-corner on-dark" src="images/brand/inua_logo.png" alt="">
   <div class="notes">
@@ -922,261 +1428,246 @@ body.show-counter #counter{display:block}
     <p>Alex knows that if they could offer these farmers extra value, such as agricultural advisory, they would build more trust in their brand. They would also collect data from the farmers that would make the next sale easier, and they could grow significantly.</p>
     <p>But they can't grow their call centre enough to handle this many leads and the extra services.</p>
     <p class="flag">⚑ The screen says "call-centre agents" so it isn't confused with iNua's AI agents. Consider saying it the same way.</p>
+    <p class="flag">⚑ On-screen quote is verbatim from the solar irrigation innovation lead (call, Aug 18), trimmed with "…"; the two parts are shown in reverse order from how they were said.</p>
     <p class="flag">⚑ Script updated to match the screen: "250,000 leads already in their system" (was "250,000 farmers they could reach"). Confirm that figure with Alex.</p>
   </div>
 </section>
 
-<!-- ============ 3 · THE PROBLEM (problem + scale or quality) ============ -->
-<section class="slide" id="s-problem">
-  <div class="pr-head">
-    <p class="what-t a-rise" style="--d:.2s">Organisations can't create <em class="m">meaningful</em>, direct communication <em class="s">at scale</em> with their rural clients in East Africa.</p>
-  </div>
-  <div class="matrix-wrap">
-    <div class="matrix a-fade" style="--d:.8s">
-      <div class="ax-y"></div><div class="ax-x"></div>
-      <div class="lab-y"><span class="ms">star</span>Quality</div>
-      <div class="lab-x">Scale<span class="ms">groups</span></div>
-      <div class="grid">
-        <div class="q a-rise" style="--d:1s"><div class="ic"><span class="ms">support_agent</span></div><div class="lbl">Call centres &amp;<br>field teams</div></div>
-        <div class="q empty a-pop" style="--d:2s"><span class="ms big">question_mark</span></div>
-        <div class="q dim"></div>
-        <div class="q a-rise" style="--d:1.4s"><div class="ic"><span class="ms">campaign</span></div><div class="lbl">Bulk SMS &amp;<br>IVR</div></div>
-      </div>
-    </div>
-  </div>
-  <div class="conn">
-    <div class="conn-h a-rise" style="--d:2.2s">How people in Sub-Saharan Africa connect</div>
-    <div class="cbar a-rise" style="--d:2.4s">
-      <div class="cs on" style="width:27%">27%</div><div class="cs off" style="width:42%">42%</div><div class="cs nodev" style="width:18%">18%</div><div class="cs nocov" style="width:13%">13%</div>
-    </div>
-    <div class="clegend a-fade" style="--d:2.8s">
-      <div><i class="on"></i>Online</div>
-      <div class="hl"><i class="off"></i>Have a phone and a signal, but don't use mobile internet</div>
-      <div><i class="nodev"></i>No internet-capable phone</div>
-      <div><i class="nocov"></i>No mobile-internet coverage</div>
-    </div>
-    <div class="source a-fade" style="--d:2.8s"><b>Source:</b> GSMA, The Mobile Economy Sub-Saharan Africa 2024, p. 11 (share of population, 2023)</div>
-    <div class="chips">
-      <div class="chip a-rise" style="--d:3.2s"><b>60%</b><span>of mobile connections in East Africa aren't smartphones</span><small>GSMA 2024</small></div>
-      <div class="chip a-rise" style="--d:3.5s"><b>87%</b><span>of a month's income: an entry-level smartphone for the poorest 20%</span><small>GSMA 2025</small></div>
-      <div class="chip a-rise" style="--d:3.8s"><b>23%</b><span>of rural Africans use the internet</span><small>ITU 2025</small></div>
-    </div>
-  </div>
-  <img class="logo-corner" src="images/brand/inua_logo.png" alt="">
-  <div class="notes">
-    <p>A child helpline trying to protect children, and a company trying to increase revenue. Two very different organisations, the same problem: organisations can't create meaningful, direct communication at scale with their rural clients in East Africa.</p>
-    <p>And is this a problem? More than half of the people in Eastern and Southern Africa live on less than three dollars a day [3]. So if your target population is the rural population, which is the majority in east Africa, you earn very little from each person, and you depend on reaching very many of them. That only works if there's a cost-effective way to reach and support every one of them.</p>
-    <p>Today, organisations have to choose. Call centres and field teams give real, quality conversations, but only as many as they have people free to hold them. Bulk SMS and IVR reach millions, but they speak at people, not with them, hence less effective.</p>
-    <p>In areas where connectivity is high the obvious solutions are apps. However, Only 23% of rural Africans use the internet [4]. According to the GSMA, 42% of people in Sub-Saharan Africa have a phone and a signal, but don't use mobile internet [5]. It isn't reception, it's cost: an entry-level smartphone costs the poorest fifth of people 87% of a month's income, and in most countries in the region, data still costs more than the affordability target [6]. In East Africa, 6 in 10 mobile connections still aren't smartphones [5]. So the corner that matters most, scale and quality together, is still empty.</p>
-    <p class="flag">⚑ Figures checked in the source reports on 20 Nov 2026: 42%, 27%, 18%, 13% = GSMA ME SSA 2024, Figure 1, p. 11 (2023). 60% = same report, p. 8 (EAC smartphone adoption 40%, 2023). 87% = GSMA SOMIC 2025 Affordability, p. 20 (2024). 5 GB target = same report, p. 15. 53.5% = World Bank PIP June 2025 update, Table 2 (2024). 23% = ITU Africa regional report 2025 (2024 data); ITU Facts and Figures 2025 gives 21% rural for 2025.</p>
-  </div>
-</section>
 <!-- ============ 5 · WHO ============ -->
 <section class="slide" id="s-who">
   <h2 class="a-rise">Mark and Alex are not alone</h2>
   <div class="who-sub a-rise" style="--d:.15s">Organisations serving rural people</div>
   <div class="tiles">
-    <div class="tile a-rise" style="--d:.3s">
+    <div class="tile t-help rv" data-at="0">
       <div class="seg-title"><span class="ms">support_agent</span>Professional helplines</div>
-      <div class="person col" data-person="emmanuel"></div>
       <ul class="pains">
         <li><span class="ms">phone_missed</span>4 in 10 calls missed</li>
         <li><span class="ms">trending_up</span>Calls triple in a drought</li>
         <li><span class="ms">edit_note</span>Follow-ups tracked by hand</li>
       </ul>
-      <q>The caller who is in distress… may not have… an opportunity to call again.</q>
+      <div class="tq"><q>The time the child will be calling… in a risk environment… probably only has… less than 30 seconds.</q> <span class="by">&ndash; Southern Africa, M&amp;E lead</span></div>
     </div>
-    <div class="tile a-rise" style="--d:.5s">
-      <div class="seg-title"><span class="ms">agriculture</span>Agri companies</div>
-      <div class="person col" data-person="peter"></div>
+    <div class="tile t-agri rv" data-at="0">
+      <div class="seg-title"><span class="ms">agriculture</span>Agricultural extension services</div>
       <ul class="pains">
-        <li><span class="ms">hourglass_empty</span>Leads sit untouched</li>
-        <li><span class="ms">app_blocking</span>Apps and forms don't land</li>
-        <li><span class="ms">groups</span>Too few agents to advise every farmer</li>
+        <li><span class="ms">groups</span>8 field officers, 15,000 farmers</li>
+        <li><span class="ms">phone_android</span>Farmers on basic phones</li>
+        <li><span class="ms">visibility_off</span>No view between field visits</li>
       </ul>
-      <q>The word that we've been using is customer intimacy… What are you struggling with?</q>
+      <div class="tq"><q>Extension officers cannot reach every farmer regularly… Many farmers also use feature phones and may not be able to read, so voice is essential.</q> <span class="by">&ndash; Tech Product lead</span></div>
     </div>
-    <div class="tile a-rise" style="--d:.7s">
+    <div class="tile t-payg rv" data-at="0">
       <div class="seg-title"><span class="ms">solar_power</span>Solar pay&#8209;as&#8209;you&#8209;go</div>
-      <div class="person col" data-person="tendai"></div>
       <ul class="pains">
         <li><span class="ms">fact_check</span>Verification calls by hand</li>
         <li><span class="ms">phone_disabled</span>No proof a call happened</li>
         <li><span class="ms">gpp_bad</span>Fake and duplicate sales</li>
       </ul>
-      <q>I'm having to make physical phone calls for every sale we make.</q>
+      <div class="tq"><q>I'm having to make physical phone calls for every sale we make.</q> <span class="by">&ndash; Zimbabwe, Founder</span></div>
     </div>
-    <div class="tile a-rise" style="--d:.9s">
-      <div class="seg-title"><span class="ms">volunteer_activism</span>NGOs supporting rural populations</div>
-      <div class="person col" data-person="samuel"></div>
+    <div class="tile t-ngo rv" data-at="0">
+      <div class="seg-title"><span class="ms">volunteer_activism</span>NGO supporting rural populations</div>
       <ul class="pains">
         <li><span class="ms">directions_walk</span>Teams walk for miles</li>
         <li><span class="ms">mobile_off</span>No smartphones</li>
         <li><span class="ms">flood</span>Areas cut off in disasters</li>
       </ul>
-      <q>Most community members do not have smartphones… That's why we… have to send our teams.</q>
+      <div class="tq"><q>They can go for miles, you know, walking and telling people about what's coming because they don't have… smartphones.</q> <span class="by">&ndash; Country director</span></div>
     </div>
   </div>
   <div class="around a-fade" style="--d:1.4s">
     <span><b>Sources:</b> our calls with each organisation, Aug–Nov 2026 (figures organisation-reported)</span>
   </div>
   <div class="notes">
-    <p>Mark and Alex are not alone. Robert runs a solar pay-as-you-go company in Zimbabwe. Ben leads programmes for an NGO in Mozambique [7]. Helplines, agricultural companies, pay-as-you-go providers, NGOs: each one meets the same wall at its call centre, whether it exists or whether it should be created.</p>
+    <p>Mark and Alex are not alone. Robert runs a solar pay-as-you-go company in Zimbabwe. Ben leads programmes for an NGO in Mozambique [7]. Professional helplines, agricultural services, solar pay-as-you-go providers, NGOs: each one meets the same wall at its call centre, whether it exists or whether it should be created.</p>
     <p>Running a proper call centre for rural audiences is complex. People speak many languages, but each agent speaks only one or two. One call often needs several experts: a caller can ask about payments, the pump and the crop in the same call, so the call is passed from one person to another. Help in time, for example in an emergency, is mostly not available. And every caller has to be identified and verified before anyone can help them. How?</p>
-    <p class="flag">⚑ Tile quotes are verbatim from the meeting transcripts, trimmed only with "…": helpline M&amp;E lead (Nov 3), solar irrigation innovation lead (Aug 18), solar PAYG founder (Oct 22), NGO national director (Sep 1).</p>
+    <p class="flag">⚑ Tile quotes are verbatim from the meeting transcripts, trimmed only with "…": solar PAYG founder (Oct 22), NGO national director (Sep 1), agricultural organisation, Tech Product lead (written pilot brief, Sep 2026, not a call transcript), solar energy-as-a-service startup, Nigeria (Nov 3; first word capitalised), animal welfare NGO (Oct 12). Mark's and Alex's quotes and pains moved to slides 2 and 3.</p>
     <p class="flag">⚑ Pains are drafted from local call notes and customer documents because the Customer Pains Summary Google Doc wasn't accessible. Swap in that tab's wording once shared.</p>
     <p class="flag">⚑ Customer names are pseudonyms and portraits are AI-generated stand-ins. Keep them: real photos or names would identify the people and their organisations.</p>
   </div>
 </section>
 
 
-<!-- ============ 6 · IMAGINE NOW (2 steps) ============ -->
-<section class="slide" id="s-imagine" data-steps="2">
-  <div class="head a-rise"><h2>Every call answered. Every farmer heard.</h2></div>
-  <div class="panels">
-    <div class="panel gab">
-      <div class="visual gab-visual">
-        <div class="girl-scene" data-mood="warm" data-girl-x="0.2"></div>
-        <div class="fphone">
-          <div class="fp-speaker"></div>
-          <div class="fp-screen">
-            <div class="fp-layer fp-connected"><div class="fp-icon"><span class="ms">call</span></div><div class="fp-l1">Connected</div><div class="fp-l2">in her language</div></div>
-          </div>
-          <div class="fp-keys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<!-- ============ 3 · THE PROBLEM (problem + scale or quality) ============ -->
+<section class="slide" id="s-problem" data-steps="6">
+  <div class="pr-head">
+    <p class="what-t a-rise" style="--d:.2s">Organisations can't create <em class="m">meaningful</em>, direct communication <em class="s">at scale</em> with their rural clients in East Africa.</p>
+  </div>
+  <div class="matrix-wrap rv" data-at="2">
+    <div class="matrix">
+      <div class="ax-y"></div><div class="ax-x"></div>
+      <div class="lab-y"><span class="ms">star</span>Quality</div>
+      <div class="lab-x">Scale<span class="ms">groups</span></div>
+      <div class="grid">
+        <div class="q r-rise" style="--d:.2s"><div class="ic"><span class="ms">support_agent</span></div><div class="lbl">Call centres &amp;<br>field teams</div><span class="lack">Limited by headcount</span></div>
+        <div class="tr">
+          <div class="q apps rv" data-at="4"><div class="ic"><span class="ms">smartphone</span></div><div class="lbl">Apps</div><span class="lack">Need a smartphone + data</span></div>
+          <div class="q empty rv" data-at="5"><span class="ms big">question_mark</span></div>
         </div>
-        <div class="waveform"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="agent-bubble a-pop" style="--d:.3s"><img src="images/agents/nia.png" alt="Nia"><span class="agent-chip name" style="--c:var(--nia)">Nia</span></div>
-        <div class="hdr"><div class="person" data-person="emmanuel" data-meta="none"></div><div><small>Inbound</small><b data-org="emmanuel">A child helpline</b></div></div>
+        <div class="q dim"></div>
+        <div class="q rv" data-at="3"><div class="ic"><span class="ms">campaign</span></div><div class="lbl">Bulk SMS &amp;<br>IVR</div><span class="lack">One-way: talk at people</span></div>
       </div>
-      <div class="steps">
-        <div class="step"><div class="ic"><span class="ms">call</span></div><div class="t">Answered 24/7,<br>in her language</div></div>
-        <span class="ms step-arrow">arrow_forward</span>
-        <div class="step"><div class="ic"><span class="ms">forum</span></div><div class="t">Understood</div></div>
-        <span class="ms step-arrow">arrow_forward</span>
-        <div class="step"><div class="ic"><span class="ms">support_agent</span></div><div class="t">Handed to a<br>counsellor</div></div>
-      </div>
-      <div class="tags"><span>Availability</span><span>Local languages</span><span>Inbound calls</span><span>Human handover</span></div>
     </div>
-    <div class="panel peter">
-      <div class="visual peter-visual">
-        <img class="photo-fill" src="images/photos/farmer_call.jpg" alt="A farmer talking on the phone in her field">
-        <div class="waveform"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="agent-bubble"><img src="images/agents/chris.png" alt="Chris"><span class="agent-chip name" style="--c:var(--chris)">Chris</span></div>
-        <div class="callout"><span class="ms">thunderstorm</span>Rain is coming. Plant after Thursday.</div>
-        <div class="hdr"><div class="person" data-person="peter" data-meta="none"></div><div><small>Outbound</small><b data-org="peter">A solar irrigation company</b></div></div>
-      </div>
-      <div class="steps">
-        <div class="step"><div class="ic"><span class="ms">phone_forwarded</span></div><div class="t">Calls the<br>farmer</div></div>
-        <span class="ms step-arrow">arrow_forward</span>
-        <div class="step"><div class="ic"><span class="ms">assignment</span></div><div class="t">Asks, listens,<br>records</div></div>
-        <span class="ms step-arrow">arrow_forward</span>
-        <div class="step"><div class="ic"><span class="ms">potted_plant</span></div><div class="t">Advice now, sale<br>when she's ready</div></div>
-      </div>
-      <div class="tags"><span>Outbound calls</span><span>Uses existing farmer data</span><span>Data collection</span><span>Handover to sales</span></div>
-    </div>
+  </div>
+  <div class="conn">
+    <div class="chip rv" data-at="1"><b>2 in 3</b><div><span>people in East Africa live in rural areas</span><small>World Bank 2024</small></div></div>
+    <div class="chip rv" data-at="1"><b>46%</b><div><span>of rural people in Sub-Saharan Africa live in extreme poverty (urban: 20%)</span><small>World Bank 2024</small></div></div>
+    <div class="chip rv" data-at="1"><b>32%</b><div><span>of rural Africans own a smartphone (urban: 64%)</span><small>Afrobarometer 2025</small></div></div>
+    <div class="chip rv" data-at="1"><b>23%</b><div><span>of rural Africans use the internet</span><small>ITU 2025</small></div></div>
+    <div class="take rv" data-at="1"><div class="tk one"><div class="pic"><span class="ms">person</span><span class="coin"></span></div><small>Little from each person</small></div><span class="op">&times;</span><div class="tk crowd"><div class="dots"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i style="--i:29"></i><i style="--i:30"></i><i style="--i:31"></i><i style="--i:32"></i><i style="--i:33"></i><i style="--i:34"></i><i style="--i:35"></i><i style="--i:36"></i><i style="--i:37"></i><i style="--i:38"></i><i style="--i:39"></i><i style="--i:40"></i><i style="--i:41"></i><i style="--i:42"></i><i style="--i:43"></i><i style="--i:44"></i><i style="--i:45"></i><i style="--i:46"></i><i style="--i:47"></i><i style="--i:48"></i><i style="--i:49"></i><i style="--i:50"></i><i style="--i:51"></i><i style="--i:52"></i><i style="--i:53"></i><i style="--i:54"></i><i style="--i:55"></i><i style="--i:56"></i><i style="--i:57"></i><i style="--i:58"></i><i style="--i:59"></i><i style="--i:60"></i><i style="--i:61"></i><i style="--i:62"></i><i style="--i:63"></i><i style="--i:64"></i><i style="--i:65"></i><i style="--i:66"></i><i style="--i:67"></i><i style="--i:68"></i><i style="--i:69"></i><i style="--i:70"></i><i style="--i:71"></i></div><small>Very many people</small></div><span class="op">=</span><div class="tk pile"><div class="stack"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i></div><small>Profitable</small></div></div>
   </div>
   <img class="logo-corner" src="images/brand/inua_logo.png" alt="">
   <div class="notes">
-    <p>Step 1, Mark's panel: Now imagine Mark's helpline with iNua. The girl calls, and the first thing that happens is that she's answered, immediately, day or night, in her own language. That alone moves Mark's most important KPI. If she has a general question, Nia, the helpline's AI expert, answers it, using the helpline's own approved guidance. If it's more than that, Nia stays with her, keeps her talking, and flags the case. A counsellor picks up, already knowing her story, and she gets the help she needs, in time.</p>
-    <p>Press → for step 2, Alex's panel: Now imagine Alex. His company already has data on 250,000 farmers who aren't customers yet [2]. With iNua, it doesn't wait for them to call. Chris, the company's AI agent, calls each farmer, on any phone, in her language, already knowing who she is. Chris asks what she's growing this season and what's worrying her, and records every answer in her profile. Chris also gives her useful advice right away, like an updated weather tip, relevant to her location. And when she's ready for a pump, the call goes straight to Alex's sales team, who now know exactly what she needs. Every call adds value for the farmer and gives the company a better chance to make the sale.</p>
-    <p class="flag">⚑ Mark's agent is Nia here, to match the experts slide. The weather line in Chris's bubble is illustrative.</p>
+    <p>Very different organisations, facing the same problem: they can't create meaningful, direct communication at scale with their rural clients in East Africa. Why is it so complex? <b>[click]</b> About two in three people in East Africa live in rural areas [11]. In rural Sub-Saharan Africa, 46% of people live in extreme poverty, more than twice the urban rate [3]. Only about a third of rural Africans own a smartphone, half the urban rate [5], and only 23% of rural Africans use the internet at all [4].</p>
+    <p>So if your services are aimed at rural Africa, your clients most likely have very little money, and very few ways to reach them. You probably earn little from each person, so you have to reach very large numbers to make it work.</p>
+    <p><b>[click]</b> Today, businesses have three main ways to reach rural customers, and none of them is a perfect fit. Call centres and field teams give real, quality service, but they're limited by how many workers they can support. <b>[click]</b> Bulk SMS and IVR can reach millions, but they don't allow a real dialogue. <b>[click]</b> And apps need the smartphones and data that most people don't have.</p>
+    <p><b>[click]</b> So organisations are stuck choosing between scale and quality.</p>
   </div>
 </section>
-
+<!-- ============ 8 · BUSINESS MODEL ============ -->
+<section class="slide" id="s-innov" data-steps="4">
+  <h2>Why iNua</h2>
+  <div class="matrix">
+    <div class="ax-y"></div><div class="ax-x"></div>
+    <div class="lab-y"><span class="ms">star</span>Quality</div>
+    <div class="lab-x">Scale<span class="ms">groups</span></div>
+    <div class="grid">
+      <div class="q rv" data-at="0"><div class="ic"><span class="ms">support_agent</span></div><div class="lbl">Call centres &amp;<br>field teams</div><span class="lack">Costly to grow</span></div>
+      <div class="tr">
+        <div class="q apps rv" data-at="0"><div class="ic"><span class="ms">smartphone</span></div><div class="lbl">Apps</div><span class="lack">Need a smartphone + data</span></div>
+        <div class="q lit rv" data-at="1">
+          <img class="agent" src="images/agents/inua.png" alt="iNua agent">
+          <div class="mini l"><div class="person" data-person="emmanuel" data-meta="none"></div></div>
+          <div class="mini r"><div class="person" data-person="peter" data-meta="none"></div></div>
+        </div>
+      </div>
+      <div class="q dim"></div>
+      <div class="q rv" data-at="0"><div class="ic"><span class="ms">campaign</span></div><div class="lbl">Bulk SMS &amp;<br>IVR</div><span class="lack">One-way messages</span></div>
+    </div>
+  </div>
+  <div class="say">
+    <div class="was">Until now: scale or quality.</div>
+    <div class="now rv" data-at="1">Now: both.</div>
+    <div class="ft rv" data-at="2">
+      <div class="ftr"><s>Messages go one way</s><span class="ms">arrow_forward</span><b>Two-way conversations</b></div>
+      <div class="ftr"><s>Staff grows with every customer</s><span class="ms">arrow_forward</span><b>Individual capabilities increase</b></div>
+      <div class="ftr"><s>Problems found too late</s><span class="ms">arrow_forward</span><b>Regular check-ins</b></div>
+      <div class="ftr"><s>No answer after hours</s><span class="ms">arrow_forward</span><b>Answered 24/7, in their own language</b></div>
+      <div class="ft-src">Source: iNua client interviews, 2026 (value proposition canvas)</div>
+    </div>
+    <div class="closer rv" data-at="3"><span class="ms">tune</span>We automate processes and allow organizations to scale both the number of people they serve and the different services they are able to give</div>
+  </div>
+  <img class="logo-corner" src="images/brand/inua_logo.png" alt="">
+  <div class="notes">
+    <p>We ask: why choose? <b>[click]</b> iNua brings scale and quality together.</p>
+    <p><b>[click]</b> With iNua, conversations go both ways, capacity grows without hiring, regular check-ins catch problems early, and every call is answered, day or night, in the person's own language. And because the conversation never stops, organisations stay in touch with every customer, every day, and collect valuable data and feedback all the time, not once a year in a survey.</p>
+    <p><b>[click]</b> We automate the predictable parts, like reminders and checks, so organisations can afford to listen to what's changing.</p>
+    <p class="flag">⚑ The competition slide was removed; competitors are now covered in the first paragraph. Don't name Viamo or Pindo unless asked. Viamo does offer two-way AI voice on basic phones with handover to people.</p>
+  </div>
+</section>
 <!-- ============ 7 · TECHNOLOGY ============ -->
-<section class="slide" id="s-tech">
-  <h2 class="a-rise">One agent. Every channel. Every expert.</h2>
-  <svg class="tlinks" viewBox="0 0 1920 1080" aria-hidden="true">
-    <g fill="none" stroke="#EC9A2A" stroke-width="3" stroke-dasharray="6 10" stroke-linecap="round" opacity=".75">
-      <path d="M440 300 C 500 310, 530 350, 560 400"/>
-      <path d="M440 570 C 490 570, 520 570, 560 570"/>
-      <path d="M440 830 C 500 820, 530 780, 560 740"/>
-      <path d="M840 350 C 790 360, 760 400, 735 440"/>
-      <path d="M840 660 C 790 660, 760 650, 735 640"/>
-    </g>
-  </svg>
-  <div class="tech-hero a-fade" style="--d:.1s"><img src="images/agents/inua.png" alt="iNua agent"></div>
-  <div class="tnode a-rise" style="left:70px;top:230px;--d:.3s"><div class="ic"><span class="ms">call</span></div><div><b>Channels people already use</b>
-    <div class="chan"><span><span class="ms">call</span>Voice</span><span><span class="ms">sms</span>SMS</span><span><span class="ms">chat</span>WhatsApp</span></div>
-    <small>WhatsApp when online · a call or SMS when not</small></div></div>
-  <div class="tnode a-rise" style="left:70px;top:520px;--d:.45s"><div class="ic"><span class="ms">translate</span></div><div><b>Human-like, in local languages</b></div></div>
-  <div class="tnode a-rise" style="left:70px;top:760px;--d:.6s"><div class="ic"><span class="ms">menu_book</span></div><div><b>Your knowledge, your team</b><small>Trained on your guidance · hands over to a person</small></div></div>
-  <div class="tnode r a-rise" style="left:850px;top:290px;--d:.75s"><div class="ic"><span class="ms">payments</span></div><div><b>Connects to your tools</b><small>Mobile money · phone lines</small></div></div>
-  <div class="tnode r a-rise" style="left:850px;top:600px;--d:.9s"><div class="ic"><span class="ms">insights</span></div><div><b>Insights</b><small>Every conversation becomes data</small></div></div>
-  <div class="convo a-rise" style="--d:.5s">
-    <div class="convo-head"><span class="ms">call</span><b>One call</b><span class="tag">Kiswahili</span><span class="tag">21:10</span><span class="live"><i></i>Live</span></div>
-    <div class="thread">
-      <div class="msg me" style="--d:1s">My pump stopped working.</div>
-      <div class="msg ag" style="--d:1.4s;--c:var(--nia)"><span class="av av-nia"></span><div><em>Nia · Support</em>Let's fix it. Restart it now, with the panel in the sun.</div></div>
-      <div class="msg me" style="--d:1.9s">It works! Can I pay this month?</div>
-      <div class="msg ag" style="--d:2.3s;--c:var(--josef)"><span class="av av-josef"></span><div><em>Josef · Payments</em>Payment request sent to your mobile money. <span class="ok"><span class="ms">check_circle</span>Paid</span></div></div>
-      <div class="msg me" style="--d:2.8s">When should I water my maize?</div>
-      <div class="msg ag" style="--d:3.2s;--c:var(--chris)"><span class="av av-chris"></span><div><em>Chris · Agronomy</em>Early morning, every two days until the rains.</div></div>
-      <div class="msg handover" style="--d:3.8s"><span class="hic"><span class="ms">support_agent</span></span><div><em>Your team</em>Wants a bigger pump: handed to sales, with a summary</div></div>
-    </div>
+<section class="slide" id="s-tech" data-steps="6">
+  <h2>One team of experts, one conversation</h2>
+  <div class="team">
+    <svg class="feed" viewBox="0 0 1160 580" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M185 245 C 290 350, 460 340, 568 222"/>
+      <path d="M420 200 C 470 165, 525 170, 568 212"/>
+      <path d="M738 215 C 690 170, 635 175, 592 212"/>
+      <circle class="hub" cx="580" cy="218" r="11"/>
+    </svg>
+    <div class="xp xp-nia" style="--c:var(--nia)"><i class="glow"></i><img src="images/agents/nia.png" alt="Nia"><span class="agent-chip" style="--c:var(--nia)">Nia <small>Customer Support</small></span></div>
+    <div class="xp xp-josef" style="--c:var(--josef)"><i class="glow"></i><img src="images/agents/josef.png" alt="Josef"><span class="agent-chip" style="--c:var(--josef)">Josef <small>Payments &amp; Financial Adviser</small></span></div>
+    <div class="xp xp-inua" style="--c:var(--inua)"><i class="glow"></i><img src="images/agents/inua.png" alt="iNua"><span class="agent-chip" style="--c:var(--inua)">iNua</span></div>
+    <div class="xp xp-chris" style="--c:var(--chris)"><i class="glow"></i><img src="images/agents/chris.png" alt="Chris"><span class="agent-chip" style="--c:var(--chris)">Chris <small>Agronomist</small></span></div>
+    <div class="kb"><span class="ms">menu_book</span>Built on your own knowledge base</div>
   </div>
-  <div class="convo-foot a-fade" style="--d:4.2s">
-    <span><span class="ms">sync_alt</span>No transfers between experts</span>
-    <span><span class="ms">person_check</span>People step in only where they're needed</span>
+  <div class="srcs">
+    <div class="scard rv" data-at="2" style="--c:var(--nia)"><span class="ms">build</span><div><b>Troubleshooting guide</b><small>Pump &amp; solar fixes</small></div></div>
+    <div class="scard rv" data-at="3" style="--c:var(--josef)"><span class="ms">payments</span><div><b>Connects to your tools</b><small>Mobile money · phone lines</small></div></div>
+    <div></div>
+    <div class="scard rv" data-at="4" style="--c:var(--chris)"><span class="ms">eco</span><div><b>Maize guidebook</b><small>Pests &amp; diseases</small></div></div>
+  </div>
+  <div class="convo rv" data-at="1">
+    <div class="cv-head">
+      <span class="cv-av"><span class="ms">person</span></span>
+      <div class="cv-id"><b>Grace Mwende</b><small>+254 7•• ••• 214</small></div>
+      <span class="cv-mode"><i class="on">Agent</i><i>Human</i></span>
+      <span class="cv-lang"><span class="flip"><span class="f en"><span class="ms">translate</span>EN</span><span class="f sw"><span class="ms">translate</span>SW</span></span></span>
+    </div>
+    <div class="cv-body">
+      <div class="cm inc"><span class="cv-av sm"><span class="ms">person</span></span><div class="b"><div class="tx"><span class="en">My pump stopped working.</span><span class="sw">Pampu yangu imeacha kufanya kazi.</span></div><time>Today, 21:10</time></div></div>
+      <div class="cm out rv" data-at="2" style="--c:var(--nia)"><span class="av av-nia"></span><div class="b"><div class="tx"><span class="en">Let's fix it. Restart it now, with the panel in the sun.</span><span class="sw">Tuirekebishe. Iwashe upya sasa, paneli ikiwa juani.</span></div><span class="src"><span class="ms">menu_book</span>Troubleshooting guide</span><div class="ft"><span class="ai">Nia · Customer Support</span><time>Today, 21:10 <span class="ms">done_all</span></time></div></div></div>
+      <div class="grp rv" data-at="3">
+      <div class="cm inc"><span class="cv-av sm"><span class="ms">person</span></span><div class="b"><div class="tx"><span class="en">It works! Can I pay this month?</span><span class="sw">Inafanya kazi! Naweza kulipa mwezi huu?</span></div><time>Today, 21:11</time></div></div>
+      <div class="cm out" style="--c:var(--josef)"><span class="av av-josef"></span><div class="b"><div class="tx"><span class="en">Payment request sent to your mobile money.</span><span class="sw">Ombi la malipo limetumwa kwa pesa yako ya simu.</span></div><span class="ok"><span class="ms">check_circle</span><span class="tx"><span class="en">Paid</span><span class="sw">Imelipwa</span></span></span><div class="ft"><span class="ai">Josef · Payments &amp; Financial Adviser</span><time>Today, 21:11 <span class="ms">done_all</span></time></div></div></div>
+      </div>
+      <div class="grp rv" data-at="4">
+      <div class="cm inc"><span class="cv-av sm"><span class="ms">person</span></span><div class="b"><div class="tx"><span class="en">When should I water my maize?</span><span class="sw">Nimwagilie mahindi yangu lini?</span></div><time>Today, 21:12</time></div></div>
+      <div class="cm out" style="--c:var(--chris)"><span class="av av-chris"></span><div class="b"><div class="tx"><span class="en">Early morning, every two days until the rains.</span><span class="sw">Asubuhi na mapema, kila baada ya siku mbili hadi mvua zianze.</span></div><div class="ft"><span class="ai">Chris · Agronomist</span><time>Today, 21:12 <span class="ms">done_all</span></time></div></div></div>
+      </div>
+      <div class="stamp rv" data-at="5"><span class="ms">sync_alt</span>All in one call · in their own language</div>
+    </div>
   </div>
   <img class="logo-corner" src="images/brand/inua_logo.png" alt="">
   <div class="notes">
-    <p>With iNua, in one conversation, people reach every expert they need. A farmer calls about a broken pump, Nia helps fix it, Josef collects the payment by mobile money, and Chris answers a question about watering, all in the same call, with no transfers. When something really needs a person, like a bigger sale or an urgent case, it goes to the team with a summary. So people spend their time on the conversations that actually need them.</p>
-    <p>iNua talks on with people in communication channels they already use, WhatsApp when someone is online, and by voice call or SMS when they're not. It holds real, human-like conversations in local languages, trained on each organisation's own knowledge. And it doesn't only answer calls. It takes the initiative and reaches out to people first.</p>
-    <p class="flag">⚑ New script lines for the "one conversation, every expert" part. The conversation on screen is illustrative.</p>
-    <p class="flag">⚑ CRM: iNua's source-of-truth doc lists integrations as an open item, so the script no longer mentions it.</p>
+    <p>With iNua, every organisation gets its own team of AI experts, built on its own knowledge base. In one conversation, people reach every expert they need, talking with them in a real human-like conversation.</p>
+    <p><b>[click]</b> When a farmer calls about a broken pump, <b>[click]</b> Nia will help him fix it using the system troubleshooting guide, <b>[click]</b> Josef will collect the monthly payment by mobile money, <b>[click]</b> and Chris will answer a question about watering that just popped up in his head. <b>[click]</b> All in the same call. All in their own language.</p>
+    <p class="flag">⚑ The conversation is illustrative. On the "All in the same call" click the language button flips to SW and the conversation switches to Kiswahili for 2 seconds, then flips back to English. Please have a Kiswahili speaker check the translations.</p>
   </div>
 </section>
 
-<!-- ============ 7b · RIGHT EXPERT ============ -->
-<section class="slide" id="s-experts">
-  <h2 class="a-rise">The right expert for every organisation</h2>
-  <svg class="xlinks" viewBox="0 0 1920 1080" aria-hidden="true">
-    <g fill="none" stroke="#7653A0" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round" opacity=".6">
-      <path d="M690 300 C 800 320, 860 360, 900 440"/>
-      <path d="M1230 300 C 1120 320, 1060 360, 1020 440"/>
-    </g>
-  </svg>
-  <div class="xgrid">
-    <div class="xcol a-rise" style="--d:.3s">
-      <div class="xseg"><span class="ms">support_agent</span>Helpline</div>
-      <div class="person" data-person="emmanuel"></div>
-      <span class="ms arrow">south</span>
-      <div class="stage"><img src="images/agents/nia.png" alt="Nia"></div>
-      <div class="chips"><span class="agent-chip" style="--c:var(--nia)">Nia <small>Support</small></span></div>
+<!-- ============ 8b · PEOPLE, CHANNELS, OUTREACH ============ -->
+<section class="slide" id="s-reach" data-steps="4">
+  <h2>One team of experts, one conversation</h2>
+  <div class="hand rv" data-at="1">
+    <div class="cap">A person, when it really matters</div>
+    <div class="note">
+      <div class="nh"><i class="av-mini" style="--img:url('images/agents/chris.png')"></i><span>Summary from <b>Chris</b></span></div>
+      <b class="nn">Grace Mwende</b>
+      <div class="nl"><span class="ms">check</span>Ready to buy a second pump</div>
+      <div class="nl"><span class="ms">check</span>Wants a visit on Thursday</div>
     </div>
-    <div class="xcol a-rise" style="--d:.5s">
-      <div class="xseg"><span class="ms">solar_power</span>Solar pay-as-you-go</div>
-      <div class="person" data-person="tendai"></div>
-      <span class="ms arrow">south</span>
-      <div class="stage"><img src="images/agents/josef.png" alt="Josef"></div>
-      <div class="chips"><span class="agent-chip" style="--c:var(--josef)">Josef <small>Payments</small></span></div>
-    </div>
-    <div class="xcol center a-rise" style="--d:.9s">
-      <div class="shared">For Robert &amp; Alex</div>
-      <div class="stage"><img src="images/agents/tariq.png" alt="Tariq"></div>
-      <div class="chips"><span class="agent-chip" style="--c:var(--tariq)">Tariq <small>Sales</small></span></div>
-    </div>
-    <div class="xcol a-rise" style="--d:.7s">
-      <div class="xseg"><span class="ms">agriculture</span>Farmer support</div>
-      <div class="person" data-person="peter"></div>
-      <span class="ms arrow">south</span>
-      <div class="stage"><img src="images/agents/chris.png" alt="Chris"></div>
-      <div class="chips"><span class="agent-chip" style="--c:var(--chris)">Chris <small>Agronomy</small></span></div>
-    </div>
-    <div class="xcol a-rise" style="--d:1.1s">
-      <div class="xseg"><span class="ms">volunteer_activism</span>Rural NGO</div>
-      <div class="person" data-person="samuel"></div>
-      <span class="ms arrow">south</span>
-      <div class="stage"><img src="images/agents/mary.png" alt="Mary"></div>
-      <div class="chips"><span class="agent-chip" style="--c:var(--mary)">Mary <small>Emergency</small></span></div>
+    <span class="ms harrow">south</span>
+    <div class="staff"><img src="images/people/alex.jpg" alt=""><div><b>Alex's sales team</b><small>Takes it from here</small></div></div>
+  </div>
+  <div class="chan rv" data-at="2">
+    <div class="cap">Channels people already use</div>
+    <div class="phones">
+      <div class="pcol">
+        <div class="sphone"><div class="sp-screen">
+          <div class="sp-top"><i class="av-mini" style="--img:url('images/agents/chris.png')"></i>Chris &middot; Agronomist</div>
+          <div class="sp-body">
+            <div class="b in"><img class="pic" src="images/photos/maize_rust.jpg" alt="Maize leaf with yellow spots">My maize leaves have spots</div>
+            <div class="b out">That's maize rust. Here's what to do this week&hellip;</div>
+          </div>
+        </div></div>
+        <span class="dirb d-in rv" data-at="3"><span class="ms">call_received</span>Inbound</span>
+        <b class="pl">WhatsApp</b>
+      </div>
+      <div class="pcol">
+        <div class="fphone"><div class="fp-speaker"></div><div class="fp-screen">
+          <div class="fp-layer fp-ringing"><div class="fp-icon ring"><span class="ms">call</span></div><div class="fp-l1">Chris</div><div class="fp-l2">Calling&hellip;</div></div>
+        </div><div class="fp-keys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <span class="dirb d-out rv" data-at="3"><span class="ms">call_made</span>Outbound</span>
+        <b class="pl">Voice call</b><small class="ps">No data needed</small>
+      </div>
+      <div class="pcol">
+        <div class="fphone"><div class="fp-speaker"></div><div class="fp-screen">
+          <div class="fp-layer fp-sms"><small>From: Josef</small><p>Hi Grace, your pump payment is due Friday. Reply back when you're ready and I'll walk you through the steps.</p></div>
+        </div><div class="fp-keys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <span class="dirb d-out rv" data-at="3"><span class="ms">call_made</span>Outbound</span>
+        <b class="pl">SMS</b><small class="ps">Any basic phone</small>
+      </div>
     </div>
   </div>
-  <div class="line a-fade" style="--d:1.6s">One platform. The right expert for every organisation.</div>
+  <div class="inout rv" data-at="3"><span class="ms">swap_horiz</span>Inbound and outbound: they answer, and they can also reach out</div>
   <img class="logo-corner" src="images/brand/inua_logo.png" alt="">
   <div class="notes">
-    <p>Every organisation gets the experts it needs, and experts can work for more than one. For Mark, Nia answers every call and hands urgent ones to a counsellor. For Robert, Josef follows up with payment reminders and mobile money collection. For Alex, Chris gives farmers advice that builds trust before the sale. And Tariq, our sales expert, works for both of them: he turns Robert's late-night leads and Alex's warmed-up farmers into sales. For Ben, Mary takes emergency reports and warns communities, no smartphone needed.</p>
-    <p class="flag">⚑ Script reordered to match the new layout, and Tariq now also serves Alex.</p>
+    <p><b>[click]</b> When the situation really needs a person, like a bigger sale, a complex question, or an urgent case, it goes to the team with a summary. The team's time is dedicated to the conversations that actually need them.</p>
+    <p><b>[click]</b> Our agents talk with people through the channels they already use: WhatsApp, voice calls and SMS.</p>
+    <p><b>[click]</b> Our agents know how to answer a call and how to make one: answering questions and asking them, and collecting valuable data.</p>
+    <p class="flag">⚑ Same headline as the previous slide, held still across the change so the two read as one slide. Grace, Chris, Josef and Alex's team are illustrative.</p>
+    <p class="flag">⚑ WhatsApp photo: maize common rust, Larry Osborne, Bugwood.org, CC BY 3.0 US (via Wikimedia Commons, cropped).</p>
   </div>
 </section>
 
@@ -1191,12 +1682,12 @@ body.show-counter #counter{display:block}
     <div class="feed a-rise" style="--d:.6s"><span class="av av-mary"></span><span class="ch"><span class="ms">call</span></span></div>
   </div>
   <svg class="flow" viewBox="0 0 1920 1080" aria-hidden="true">
-    <g fill="none" stroke="#EC9A2A" stroke-width="3" stroke-dasharray="4 10" stroke-linecap="round" opacity=".75">
-      <path d="M300 300 C 400 300, 420 520, 520 560"/><path d="M300 440 C 400 440, 430 540, 520 570"/>
-      <path d="M300 580 C 400 580, 440 580, 520 580"/><path d="M300 720 C 400 720, 430 610, 520 590"/>
-      <path d="M300 860 C 400 860, 420 640, 520 600"/>
-    </g>
+    <g class="via" fill="none" stroke="var(--inua)" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"><path d="M200 298 C 290 298, 330 594, 405 594"/><path d="M200 438 C 290 438, 330 594, 405 594"/><path d="M200 578 C 290 578, 330 594, 405 594"/><path d="M200 718 C 290 718, 330 594, 405 594"/><path d="M200 858 C 290 858, 330 594, 405 594"/><path class="out" d="M425 594 C 480 594, 510 575, 575 575"/></g>
   </svg>
+  <div class="analyst">
+    <img src="images/agents/inua.png" alt="iNua">
+    <span class="agent-chip" style="--c:var(--inua)">iNua <small>Data Analyst</small></span>
+  </div>
   <div class="dash a-rise" style="--d:.4s">
     <aside class="dside">
       <img src="images/brand/inua_logo.png" alt="iNua">
@@ -1249,158 +1740,127 @@ body.show-counter #counter{display:block}
   <img class="logo-corner" src="images/brand/inua_logo.png" alt="">
   <div class="notes">
     <p>And every conversation, from every expert and every channel, lands in one place. Each organisation sees what people are asking, which cases need a person, and what's changing on the ground, as it happens. Their team doesn't need to listen to every call; they focus on the conversations that actually need them.</p>
-    <p class="flag">⚑ New slide and new script. The numbers, names and places on the dashboard are illustrative, and the slide says so.</p>
+    <p>iNua, our data analyst, sits in the middle: every conversation flows through her and becomes insight on the dashboard.</p>
+    <p class="flag">⚑ The iNua line is a suggestion; adjust to your words. New slide and new script. The numbers, names and places on the dashboard are illustrative, and the slide says so.</p>
   </div>
 </section>
 
-<!-- ============ 8 · BUSINESS MODEL ============ -->
-<section class="slide" id="s-model">
-  <h2 class="a-rise">A win-win model</h2>
-  <div class="why-row">
-    <div class="why a-rise" style="--d:.2s"><div class="wic"><span class="ms">storefront</span></div><div><b>Businesses</b><p>Earn a little from each customer, so they need <em>many customers</em> and a <em>cheap way</em> to reach and support them all</p></div></div>
-    <div class="why ngo a-rise" style="--d:.4s"><div class="wic"><span class="ms">volunteer_activism</span></div><div><b>NGOs</b><p>Aid fell <em>23%</em> in 2025, so they need an <em>affordable way</em> to make an impact at scale</p></div></div>
+<!-- ============ 6 · IMAGINE NOW (2 steps) ============ -->
+<section class="slide" id="s-imagine" data-steps="3">
+  <div class="head a-rise"><div class="with">with <b>iNua</b></div><h2>Every call answered.<br>Every client heard.</h2></div>
+  <div class="panels rv" data-at="1">
+    <div class="panel gab">
+      <div class="visual gab-visual">
+        <div class="girl-scene" data-mood="warm" data-girl-x="0.2"></div>
+        <div class="fphone">
+          <div class="fp-speaker"></div>
+          <div class="fp-screen">
+            <div class="fp-layer fp-connected"><div class="fp-icon"><span class="ms">call</span></div><div class="fp-l1">Connected</div><div class="fp-l2">in her language</div></div>
+          </div>
+          <div class="fp-keys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="waveform"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="agent-bubble a-pop" style="--d:.3s"><img src="images/agents/nia.png" alt="Nia"><span class="agent-chip name" style="--c:var(--nia)">Nia</span></div>
+        <div class="hdr"><div class="person" data-person="emmanuel" data-meta="none"></div><div><small>Inbound</small><b data-org="emmanuel">A child helpline</b></div></div>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="ic"><span class="ms">call</span></div><div class="t">Answered 24/7,<br>in her language</div></div>
+        <span class="ms step-arrow">arrow_forward</span>
+        <div class="step"><div class="ic"><span class="ms">forum</span></div><div class="t">Understood</div></div>
+        <span class="ms step-arrow">arrow_forward</span>
+        <div class="step"><div class="ic"><span class="ms">support_agent</span></div><div class="t">Handed to a<br>counsellor</div></div>
+      </div>
+      <div class="tags"><span>Availability</span><span>Local languages</span><span>Inbound calls</span><span>Human handover</span></div>
+    </div>
+    <div class="panel peter">
+      <div class="visual peter-visual">
+        <img class="photo-fill" src="images/photos/farmer_call.jpg" alt="A farmer talking on the phone in her field">
+        <div class="waveform"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="agent-bubble"><img src="images/agents/chris.png" alt="Chris"><span class="agent-chip name" style="--c:var(--chris)">Chris</span></div>
+        <div class="callout"><span class="ms">thunderstorm</span>Rain is coming. Plant after Thursday.</div>
+        <div class="hdr"><div class="person" data-person="peter" data-meta="none"></div><div><small>Outbound</small><b data-org="peter">A solar irrigation company</b></div></div>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="ic"><span class="ms">phone_forwarded</span></div><div class="t">Calls the<br>farmer</div></div>
+        <span class="ms step-arrow">arrow_forward</span>
+        <div class="step"><div class="ic"><span class="ms">assignment</span></div><div class="t">Asks, listens,<br>records</div></div>
+        <span class="ms step-arrow">arrow_forward</span>
+        <div class="step"><div class="ic"><span class="ms">potted_plant</span></div><div class="t">Advice now, sale<br>when she's ready</div></div>
+      </div>
+      <div class="tags"><span>Outbound calls</span><span>Uses existing farmer data</span><span>Data collection</span><span>Handover to sales</span></div>
+    </div>
   </div>
-  <svg class="wloop" viewBox="0 0 1920 1080" aria-hidden="true">
-    <defs><marker id="arr2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#EC8A1C"/></marker></defs>
-    <circle cx="640" cy="690" r="150" fill="url(#wglow)"/>
-    <defs><radialGradient id="wglow"><stop offset="0" stop-color="#FFF4DC"/><stop offset="1" stop-color="#FFF4DC" stop-opacity="0"/></radialGradient></defs>
-    <g fill="none" stroke="#EC8A1C" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 16"><path d="M738 498 A 215 215 0 0 1 832 592" marker-end="url(#arr2)"/><path d="M832 788 A 215 215 0 0 1 738 882" marker-end="url(#arr2)"/><path d="M542 882 A 215 215 0 0 1 448 788" marker-end="url(#arr2)"/><path d="M448 592 A 215 215 0 0 1 542 498" marker-end="url(#arr2)"/></g>
-  </svg>
-  <div class="wcenter a-fade" style="--d:.7s"><img src="images/agents/inua.png" alt="iNua agent"><span>iNua</span></div>
-  <div class="wn t a-pop" style="left:640px;top:475px;--d:0.90s"><div class="ic"><span class="ms">person_check</span></div><b>Their customers succeed</b></div>
-  <div class="wn r a-pop" style="left:855px;top:690px;--d:1.10s"><div class="ic"><span class="ms">shopping_basket</span></div><b>They stay, pay<br>and buy more</b></div>
-  <div class="wn b a-pop" style="left:640px;top:905px;--d:1.30s"><div class="ic"><span class="ms">trending_up</span></div><b>The organisation grows</b></div>
-  <div class="wn l a-pop" style="left:425px;top:690px;--d:1.50s"><div class="ic"><span class="ms">add_circle</span></div><b>It adds more<br>services</b></div>
-  <div class="wright">
-    <div class="wr-h a-rise" style="--d:1.6s">iNua grows with the organisation</div>
-    <div class="lever a-rise" style="--d:1.8s"><div class="lic"><span class="ms">groups</span></div><div><b>Reach more people</b><small>Every customer, not a sample</small></div></div>
-    <div class="lever a-rise" style="--d:2s"><div class="lic"><span class="ms">add_task</span></div><div><b>Give more services</b><small>Advice, reminders, payments, support</small></div></div>
-    <div class="pricing a-rise" style="--d:2.3s"><span class="ms">forum</span>Usage-based: one-time setup, then pay for the conversations you have</div>
-    <div class="free a-rise" style="--d:2.5s"><span class="ms">favorite</span>The people they serve pay nothing</div>
-  </div>
-  <div class="wsrc a-fade" style="--d:2.6s"><b>Source:</b> OECD, preliminary ODA data 2025 (April 2026)</div>
   <img class="logo-corner" src="images/brand/inua_logo.png" alt="">
   <div class="notes">
-    <p>Every organisation we work with faces the same equation. A business earns only a little from each customer, so to be profitable it needs a great many customers, and a cheap way to reach and support every one of them. NGOs face it too: global aid fell by 23% in 2025, the largest drop on record [8], so they need an affordable way to create real impact for a large population.</p>
-    <p>And an organisation only succeeds when the people it serves succeed. Take a solar irrigation company: when it sells a pump to a farmer, the farmer has to succeed for the company to keep her and grow, and her success takes much more than one product. So the company has to grow the value it gives every customer: advice, reminders, support.</p>
-    <p>That's where we come in. iNua goes with the organisation, and lets it grow both how many people it reaches and how many services it gives them. When its customers succeed, the organisation succeeds, and so do we.</p>
-    <p>Our model is usage-based: after a one-time setup, organisations pay for the conversations they have. So as they grow, we grow with them. The people they serve pay nothing.</p>
+    <p>On arrival, the headline only. Click 1, Mark's panel: Now imagine Mark's helpline with iNua. The girl calls, and the first thing that happens is that she's answered, immediately, day or night, in her own language. That alone moves Mark's most important KPI. If she has a general question, Nia, the helpline's AI expert, answers it, using the helpline's own approved guidance. If it's more than that, Nia stays with her, keeps her talking, and flags the case. A counsellor picks up, already knowing her story, and she gets the help she needs, in time.</p>
+    <p>Click 2, Alex's panel: Now imagine Alex. His company already has data on 250,000 farmers who aren't customers yet [2]. With iNua, it doesn't wait for them to call. Chris, the company's AI agent, calls each farmer, on any phone, in her language, already knowing who she is. Chris asks what she's growing this season and what's worrying her, and records every answer in her profile. Chris also gives her useful advice right away, like an updated weather tip, relevant to her location. And when she's ready for a pump, the call goes straight to Alex's sales team, who now know exactly what she needs. Every call adds value for the farmer and gives the company a better chance to make the sale.</p>
+    <p class="flag">⚑ Mark's agent is Nia here, to match the experts slide. The weather line in Chris's bubble is illustrative.</p>
+  </div>
+</section>
+
+
+<section class="slide" id="s-model" data-steps="2">
+  <h2>A win-win model that grows with them</h2>
+  <div class="msub">Usage-based payment model</div>
+  <svg class="wloop" viewBox="0 0 1920 1080" aria-hidden="true">
+    <defs><marker id="arrM" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#EC8A1C"/></marker>
+    <radialGradient id="wglowM"><stop offset="0" stop-color="#FFF4DC"/><stop offset="1" stop-color="#FFF4DC" stop-opacity="0"/></radialGradient></defs>
+    <g transform="translate(-160,-70)">
+      <circle class="cyc" style="--d:0s" cx="640" cy="690" r="150" fill="url(#wglowM)"/>
+      <g fill="none" stroke="#EC8A1C" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 16"><path class="cyc" style="--d:.8s" d="M738 498 A 215 215 0 0 1 832 592" marker-end="url(#arrM)"/><path class="cyc" style="--d:1.8s" d="M832 788 A 215 215 0 0 1 738 882" marker-end="url(#arrM)"/><path class="cyc" style="--d:2.8s" d="M542 882 A 215 215 0 0 1 448 788" marker-end="url(#arrM)"/><path class="cyc" style="--d:3.8s" d="M448 592 A 215 215 0 0 1 542 498" marker-end="url(#arrM)"/></g>
+    </g>
+  </svg>
+  <div class="wcenter cyc" style="left:480px;top:620px;--d:0s"><img src="images/agents/inua.png" alt="iNua agent"><span>iNua</span></div>
+  <div class="wn t cyc pop" style="left:480px;top:405px;--d:.3s"><div class="ic"><span class="ms">person_check</span></div><b>Their customers succeed</b></div>
+  <div class="wn r cyc pop" style="left:695px;top:620px;--d:1.3s"><div class="ic"><span class="ms">shopping_basket</span></div><b>They stay, pay<br>and buy more</b></div>
+  <div class="wn b cyc pop" style="left:480px;top:835px;--d:2.3s"><div class="ic"><span class="ms">trending_up</span></div><b>The organisation grows</b></div>
+  <div class="wn l cyc pop" style="left:265px;top:620px;--d:3.3s"><div class="ic"><span class="ms">add_circle</span></div><b>It adds more<br>services</b></div>
+  <div class="mright">
+    <div class="wegrow2 rv" data-at="1">When they grow, we grow</div>
+    <div class="wr-h rv" data-at="1">iNua grows with the organisation</div>
+    <div class="lever rv" data-at="1"><div class="lic"><span class="ms">groups</span></div><div><b>Reach more people</b></div></div>
+    <div class="lever rv" data-at="1"><div class="lic"><span class="ms">add_task</span></div><div><b>Give more services</b><small>Advice, reminders, payments, support</small></div></div>
+  </div>
+  <img class="logo-corner" src="images/brand/inua_logo.png" alt="">
+  <div class="notes">
+    <p>Our business model is very simple: it's usage-based. Our goal is to let organisations do more with what they already have. They pay only for what they use, so they can grow their reach and services step by step. <b>[click]</b> And when they grow, we grow.</p>
+    <p>And for NGOs, it matters more than ever: global aid fell by 23% in 2025, the largest drop on record [8].</p>
   </div>
 </section>
 
 <!-- ============ 9 · INNOVATION ============ -->
-<section class="slide" id="s-innov">
-  <div class="matrix">
-    <div class="ax-y"></div><div class="ax-x"></div>
-    <div class="lab-y"><span class="ms">star</span>Quality</div>
-    <div class="lab-x">Scale<span class="ms">groups</span></div>
-    <div class="grid">
-      <div class="q"><div class="ic"><span class="ms">support_agent</span></div><div class="lbl">Call centres &amp;<br>field teams</div></div>
-      <div class="q lit a-pop" style="--d:.5s">
-        <img class="agent" src="images/agents/inua.png" alt="iNua agent">
-        <div class="mini l"><div class="person" data-person="emmanuel" data-meta="none"></div></div>
-        <div class="mini r"><div class="person" data-person="peter" data-meta="none"></div></div>
-      </div>
-      <div class="q dim"></div>
-      <div class="q"><div class="ic"><span class="ms">campaign</span></div><div class="lbl">Bulk SMS &amp;<br>IVR</div></div>
-    </div>
-  </div>
-  <div class="say">
-    <div class="was a-rise" style="--d:.9s">Until now: scale or quality.</div>
-    <div class="now a-rise" style="--d:1.2s">Now: both.<small>In local languages.</small></div>
-    <div class="plus a-rise" style="--d:1.45s"><span><span class="ms">forum</span>In touch with every customer, every day</span><span><span class="ms">insights</span>Data and feedback, all the time</span></div>
-    <div class="ft a-fade" style="--d:1.6s">
-      <div class="ft-h">What our clients told us, and what changes</div>
-      <div class="ftr a-rise" style="--d:1.8s"><s>Messages go one way</s><span class="ms">arrow_forward</span><b>Two-way conversations</b></div>
-      <div class="ftr a-rise" style="--d:2.05s"><s>Staff grows with every customer</s><span class="ms">arrow_forward</span><b>Capacity grows without hiring</b></div>
-      <div class="ftr a-rise" style="--d:2.3s"><s>Problems found too late</s><span class="ms">arrow_forward</span><b>Check-ins catch them early</b></div>
-      <div class="ftr a-rise" style="--d:2.55s"><s>No answer after hours</s><span class="ms">arrow_forward</span><b>Answered 24/7</b></div>
-      <div class="ft-src">Source: iNua client interviews, 2026 (value proposition canvas)</div>
-    </div>
-  </div>
-  <img class="logo-corner" src="images/brand/inua_logo.png" alt="">
-  <div class="notes">
-    <p>Until now, organisations had to choose between quality and scale. Other solutions sit in one corner: bulk SMS and IVR platforms broadcast at scale, chatbots need a smartphone and data, and the few voice-AI providers offer a single assistant on custom contracts [10]. iNua brings both together.</p>
-    <p>In our interviews, organisations told us the same things: messages only go one way, staff has to grow with every new customer, problems are found too late, and no one answers after hours [9]. With iNua, conversations go both ways, capacity grows without hiring, regular check-ins catch problems early, and every call is answered, day or night, in the person's own language. And because the conversation never stops, organisations stay in touch with every customer, every day, and collect valuable data and feedback all the time, not once a year in a survey.</p>
-    <p>We automate the predictable parts, like reminders and checks, so organisations can afford to listen to what's changing.</p>
-    <p class="flag">⚑ The competition slide was removed; competitors are now covered in the first paragraph. Don't name Viamo or Pindo unless asked. Viamo does offer two-way AI voice on basic phones with handover to people.</p>
-  </div>
-</section>
+
 
 
 <!-- ============ 9c · WHERE WE WORK ============ -->
 <section class="slide" id="s-where">
   <h2 class="a-rise">Where we work today</h2>
-  <div class="map-wrap a-fade" style="--d:.2s"><img src="images/brand/africa_map.svg" alt="Map of Africa with Nigeria, Uganda, Rwanda and Kenya highlighted"><div class="mpin up a-pop" style="left:40.91%;top:33.46%;--d:0.80s"><i></i><span>Nigeria</span></div><div class="mpin up a-pop" style="left:68.01%;top:42.02%;--d:1.05s"><i></i><span>Uganda</span></div><div class="mpin left a-pop" style="left:65.28%;top:45.37%;--d:1.30s"><i></i><span>Rwanda</span></div><div class="mpin right a-pop" style="left:74.07%;top:42.71%;--d:1.55s"><i></i><span>Kenya</span></div></div>
+  <div class="map-wrap a-fade" style="--d:.2s"><img src="images/brand/africa_map.svg" alt="Map of Africa with Nigeria, Uganda, Rwanda, Kenya and Zimbabwe highlighted"><div class="mpin up a-pop" style="left:40.91%;top:33.46%;--d:0.80s"><i></i><span>Nigeria</span></div><div class="mpin up a-pop" style="left:68.01%;top:42.02%;--d:1.05s"><i></i><span>Uganda</span></div><div class="mpin left small a-pop" style="left:65.28%;top:45.37%;--d:1.30s"><i></i><span>Rwanda</span></div><div class="mpin right a-pop" style="left:74.07%;top:42.71%;--d:1.55s"><i></i><span>Kenya</span></div><div class="mpin left a-pop" style="left:64.4%;top:62.6%;--d:1.80s"><i></i><span>Zimbabwe</span></div></div>
   <div class="client-card a-rise" style="--d:.4s">
-    <div class="cc-top"><div class="cc-fund"><span class="ms">volunteer_activism</span><div><b>A funder we partner with</b><small>supporting local organisations</small></div></div><span class="cc-tag"><span class="ms">handshake</span>Our client</span></div>
-    <div class="cc-num"><b>15</b><span>organisations<br>we support</span></div>
-    <div class="cc-countries"><span><span class="ms">location_on</span>Nigeria</span><span><span class="ms">location_on</span>Uganda</span><span><span class="ms">location_on</span>Rwanda</span><span><span class="ms">location_on</span>Kenya</span></div>
-    <div class="cc-amara">
-      <img src="images/agents/amara.png" alt="Amara">
-      <div>
-        <span class="agent-chip" style="--c:var(--amara)">Amara <small>Fundraising</small></span>
-        <ul>
-          <li><span class="ms">chat</span>Talks with donors on WhatsApp</li>
-          <li><span class="ms">payments</span>Collects mobile money donations</li>
-          <li><span class="ms">space_dashboard</span>A dashboard for every organisation</li>
-        </ul>
-      </div>
-    </div>
+    <div class="cc-num"><b>17</b><span>organisations<br>we support</span></div>
+    <div class="cc-countries"><span><span class="ms">location_on</span>Nigeria</span><span><span class="ms">location_on</span>Uganda</span><span><span class="ms">location_on</span>Rwanda</span><span><span class="ms">location_on</span>Kenya</span><span><span class="ms">location_on</span>Zimbabwe</span></div>
   </div>
   <img class="logo-corner" src="images/brand/inua_logo.png" alt="">
   <div class="notes">
-    <p>Today, we already work with more than 15 local organisations across Kenya, Rwanda, Uganda and Nigeria.</p>
-    <p class="flag">⚑ The funder is described, not named, to keep client names out of the deck.</p>
+    <p>Today, we already work with 17 local organisations across Kenya, Rwanda, Uganda, Nigeria and Zimbabwe.</p>
+    <p class="flag">⚑ The client is described as a philanthropic foundation, not named, to keep client names out of the deck.</p>
     <p class="flag">⚑ This makes 16 slides; the Pears limit is 15.</p>
   </div>
 </section>
 
 <!-- ============ 10 · WHY US ============ -->
-<section class="slide" id="s-team">
-  <h2 class="a-rise">A bridge between two worlds</h2>
-  <div class="connected-badge a-pop" style="--d:2s"><div class="girl-scene" data-mood="warm" data-girl-x="0.5" data-zoom="1" style="width:64px;height:64px;border-radius:50%"></div><span class="ic"><span class="ms">call</span></span>Connected</div>
-  <div class="scene">
-    <svg viewBox="0 0 1920 640" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <clipPath id="rbank"><path d="M1380 640 L1380 470 C1500 420 1700 400 1920 420 L1920 640 Z"/></clipPath>
-        <linearGradient id="river" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFEBE0"/><stop offset="1" stop-color="#9FD4C0"/></linearGradient>
-      </defs>
-      <rect x="0" y="540" width="1920" height="100" fill="url(#river)"/>
-      <!-- left bank + Tel Aviv-ish skyline -->
-      <path d="M0 640 L0 430 C180 410 380 420 540 470 L540 640 Z" fill="#CDE7D3"/>
-      <g transform="translate(20 70) scale(.85)">
-      <g fill="#6FB08F">
-        <rect x="70" y="250" width="58" height="180" rx="4"/><rect x="140" y="190" width="70" height="240" rx="4"/>
-        <circle cx="250" cy="150" r="0"/><rect x="222" y="140" width="62" height="290" rx="30"/>
-        <polygon points="300,430 300,170 340,120 380,170 380,430"/><rect x="392" y="200" width="66" height="230" rx="4"/>
-        <rect x="466" y="280" width="50" height="170" rx="4"/>
-      </g>
-      <g fill="#E4F4EA"><rect x="150" y="210" width="10" height="10"/><rect x="170" y="210" width="10" height="10"/><rect x="150" y="240" width="10" height="10"/><rect x="190" y="270" width="10" height="10"/><rect x="404" y="220" width="10" height="10"/><rect x="424" y="250" width="10" height="10"/></g>
-      </g>
-      <!-- right bank: rural landscape -->
-      <image href="images/brand/farm_landscape.png" x="1380" y="140" width="560" height="560" preserveAspectRatio="xMidYMax slice" clip-path="url(#rbank)"/>
-      <path d="M1380 640 L1380 470 C1500 420 1700 400 1920 420" fill="none" stroke="#F0BD6E" stroke-width="4"/>
-      <!-- bridge -->
-      <path d="M520 470 C 800 300, 1120 300, 1400 470" fill="none" stroke="#E8921E" stroke-width="12" stroke-linecap="round"/>
-      <path d="M520 470 L 1400 470" stroke="#E8921E" stroke-width="10" stroke-linecap="round"/>
-      <g stroke="#F4C46A" stroke-width="4">
-        <line x1="640" y1="400" x2="640" y2="470"/><line x1="760" y1="352" x2="760" y2="470"/><line x1="880" y1="330" x2="880" y2="470"/>
-        <line x1="1000" y1="326" x2="1000" y2="470"/><line x1="1120" y1="340" x2="1120" y2="470"/><line x1="1240" y1="372" x2="1240" y2="470"/>
-      </g>
-    </svg>
-    <div class="bank-label a-rise" style="left:140px;top:350px;--d:.4s"><div class="ic"><span class="ms">laptop_mac</span></div><b>Advanced technology</b></div>
-    <div class="bank-label a-rise" style="right:110px;top:300px;--d:.6s"><div class="ic"><span class="ms">phone_iphone</span></div><b>Close to communities</b></div>
-  </div>
-  <div class="founders">
-    <div class="founder a-rise" style="--d:.9s"><div class="person col" data-person="michal" data-meta="none"></div><div class="p-name">Michal</div><div class="tagline">Software developer · lived and volunteered with local communities</div></div>
-    <div class="founder a-rise" style="--d:1.1s"><div class="person col" data-person="adi" data-meta="none"></div><div class="p-name">Adi</div><div class="tagline">Business perspective</div></div>
-    <div class="founder a-rise" style="--d:1.3s"><div class="person col" data-person="gilad" data-meta="none"></div><div class="p-name">Gilad</div><div class="tagline">Background in Africa's agriculture world</div></div>
-  </div>
+<section class="slide" id="s-team" data-steps="4">
+  <h2>The team</h2>
+  <div class="tf top rv" data-at="1"><div class="person col" data-person="michal" data-meta="none"></div><div class="tf-txt"><div class="p-name">Michal</div><div class="tagline">CEO &amp; CTO</div></div></div>
+  <div class="tf bl rv" data-at="2"><div class="person col" data-person="adi" data-meta="none"></div><div class="p-name">Adi</div><div class="tagline">COO</div></div>
+  <div class="tf br rv" data-at="3"><div class="person col" data-person="gilad" data-meta="none"></div><div class="p-name">Gilad</div><div class="tagline">Business development</div></div>
   <img class="logo-corner" src="images/brand/inua_logo.png" alt="">
   <div class="notes">
-    <p>So, about us. We are three co-founders: Adi, Gilad and Michal, and each of us brings our own expertise and experience. We stand between two worlds. On one side, we come from Tel Aviv's tech world, building advanced technology with strong software capabilities. On the other side, we've spent years in close contact with local communities in East Africa, curious about their daily life and committed to the people we work with. Adi has broad experience in business development. Gilad is a second-time founder, building for Africa's agriculture sector. Michal is a software developer who has spent many years volunteering in Africa.. Together, we bring the business perspective that makes it last. We bring proven technology to where it's needed most.</p>
-    <p class="flag">⚑ Adi isn't named in the script ("we bring the business perspective"). Consider "Adi brings the business perspective".</p>
+    <p>We're three co-founders.</p>
+    <p><b>[click]</b> Michal Avidar is a software developer with experience in the Israeli AgTech startup world, and a long-standing personal connection to East Africa, built through years of travel and volunteering with local communities.</p>
+    <p><b>[click]</b> Adi Livnad, her friend of many years, spent years as an organisational consultant, helping teams work better together, and then founded and led an ad-tech startup.</p>
+    <p><b>[click]</b> Gilad Ovadia is a long time player in the East Africa agriculture market, and iNua is his second venture in the region. He brings a deep understanding of the nuances of the markets that you can't find in any book.</p>
+    <p>We stand between two worlds. We come from Tel Aviv's tech world, and we've spent years close to local communities in East Africa. We bring advanced, proven technology to where it actually matters: where it gives real value and creates financial growth and opportunities.</p>
   </div>
 </section>
 
@@ -1408,15 +1868,15 @@ body.show-counter #counter{display:block}
 <section class="slide" id="s-close">
   <div class="mosaic">
     <div class="mtile tall a-rise" style="--d:.1s"><img src="images/photos/farmer_call.jpg" alt="">
-      <div class="float r" style="top:40px;right:14px;--fs:200px"><span class="waveform" style="--wc:var(--chris)"><i></i><i></i><i></i><i></i><i></i></span><i class="fhead" style="--img:url('images/agents/chris.png')"></i></div></div>
+      <div class="float v" style="top:14px;right:8px;--fs:150px"><i class="fhead" style="--img:url('images/agents/chris.png')"></i><span class="waveform" style="--wc:var(--chris)"><i></i><i></i><i></i><i></i><i></i></span></div></div>
     <div class="mtile a-rise" style="--d:.25s"><img src="images/photos/shopkeeper.jpg" alt="" style="object-position:30% 60%">
       <div class="float v" style="top:6px;right:2px;--fs:124px"><i class="fhead" style="--img:url('images/agents/tariq.png')"></i><span class="waveform" style="--wc:var(--tariq)"><i></i><i></i><i></i><i></i><i></i></span></div></div>
     <div class="mtile a-rise" style="--d:.4s"><div class="girl-scene" data-mood="warm" data-girl-x="0.34"></div>
-      <div class="float r" style="top:70px;right:10px"><span class="waveform" style="--wc:var(--nia)"><i></i><i></i><i></i><i></i><i></i></span><i class="fhead" style="--img:url('images/agents/nia.png')"></i></div></div>
+      <div class="float r" style="top:40px;right:10px"><span class="waveform" style="--wc:var(--nia)"><i></i><i></i><i></i><i></i><i></i></span><i class="fhead" style="--img:url('images/agents/nia.png')"></i></div></div>
     <div class="mtile tall a-rise" style="--d:.55s"><img src="images/photos/beekeeper.jpg" alt="">
-      <div class="float l" style="top:60px;left:10px;--fs:190px"><i class="fhead" style="--img:url('images/agents/gift.png')"></i><span class="waveform" style="--wc:var(--gift)"><i></i><i></i><i></i><i></i><i></i></span></div></div>
+      <div class="float v" style="top:60px;left:10px;--fs:190px"><i class="fhead" style="--img:url('images/agents/gift.png')"></i><span class="waveform" style="--wc:var(--gift)"><i></i><i></i><i></i><i></i><i></i></span></div></div>
     <div class="mtile a-rise" style="--d:.7s"><img src="images/photos/stressed_farmer.jpg" alt="" style="object-position:50% 25%">
-      <div class="float l" style="top:16px;left:6px"><i class="fhead" style="--img:url('images/agents/nuru.png')"></i><span class="waveform" style="--wc:var(--nuru)"><i></i><i></i><i></i><i></i><i></i></span></div></div>
+      <div class="float v" style="top:16px;left:6px"><i class="fhead" style="--img:url('images/agents/nuru.png')"></i><span class="waveform" style="--wc:var(--nuru)"><i></i><i></i><i></i><i></i><i></i></span></div></div>
     <div class="mtile a-rise" style="--d:.85s"><img src="images/photos/farmer_advisory.jpg" alt="">
       <div class="float r" style="top:14px;right:6px"><span class="waveform" style="--wc:var(--mary)"><i></i><i></i><i></i><i></i><i></i></span><i class="fhead" style="--img:url('images/agents/mary.png')"></i></div></div>
   </div>
@@ -1425,7 +1885,7 @@ body.show-counter #counter{display:block}
     <div class="thanks a-fade" style="--d:1.8s"><img src="images/brand/inua_logo.png" alt="iNua Technologies"><span>Thank you</span></div>
   </div>
   <div class="notes">
-    <p>Behind every organisation are thousands of people like these. Farmers, families, children, communities. With iNua, every one of them can reach the right expert, in their own language, any time. Thank you.</p>
+    <p>Behind every organisation are thousands of people like these. Farmers, families, children, communities. With iNua, every one of them can reach the right expert, in their own language, any time. Our goal is to make services accessible to everyone, while helping businesses become more profitable, creating stability and growth for the whole ecosystem, including us. Thank you.</p>
   </div>
 </section>
 
@@ -1433,7 +1893,7 @@ body.show-counter #counter{display:block}
 
 <div id="progress"></div>
 <div id="counter"></div>
-<div id="hint">← → navigate · N script · F fullscreen · C counter</div>
+<div id="hint">← → navigate · N script · F fullscreen · C slide numbers</div>
 <div id="notes-panel"><h4 id="notes-title">Script</h4><div id="notes-body"></div></div>
 
 <script>
@@ -1444,8 +1904,8 @@ body.show-counter #counter{display:block}
    Customer names are pseudonyms and organisations are described, never named.
    ========================================================= */
 const PEOPLE = {
-  emmanuel:{name:'Mark', org:'A child helpline · Southern Africa', photo:'images/people/mark.jpg'},
-  peter:   {name:'Alex',    org:'A solar irrigation company · East Africa', photo:'images/people/alex.jpg'},
+  emmanuel:{name:'Mark', org:'A child helpline<br>Southern Africa', photo:'images/people/mark.jpg'},
+  peter:   {name:'Alex',    org:'A solar irrigation company<br>East Africa', photo:'images/people/alex.jpg'},
   tendai:  {name:'Robert',   org:'A solar pay-as-you-go company · Zimbabwe', photo:'images/people/robert.jpg'},
   samuel:  {name:'Ben',   org:'An NGO · Mozambique', photo:'images/people/ben.jpg'},
   michal: {name:'Michal',  org:'Co-founder', photo:'images/people/michal.jpg', pos:'38% 30%'},
@@ -1545,13 +2005,13 @@ function renderGirls(){
 function renderPhones(){
   const el = document.getElementById('phones10');
   el.innerHTML = Array.from({length:10},(_,i)=> i<6
-    ? `<span class="ok a-pop" style="--d:${1+i*0.08}s"><span class="ms">call</span></span>`
-    : `<span class="miss a-pop" style="--d:${1.6+(i-6)*0.15}s"><span class="ms">phone_missed</span></span>`).join('');
+    ? `<span class="ok a-pop" style="--d:${0.5+i*0.08}s"><span class="ms">call</span></span>`
+    : `<span class="miss a-pop" style="--d:${1.1+(i-6)*0.15}s"><span class="ms">phone_missed</span></span>`).join('');
 }
 function renderDots(){
   let c = ''; for(let i=0;i<55;i++) c += `<i class="c" style="--i:${i}"></i>`;
   document.getElementById('dots-cust').innerHTML = c;
-  let l = ''; for(let i=0;i<250;i++) l += `<i style="--i:${i+60}"></i>`;
+  let l = ''; for(let i=0;i<250;i++) l += `<i style="--i:${i}"></i>`;
   document.getElementById('dots-leads').innerHTML = l;
 }
 function renderCrowd(){
@@ -1575,6 +2035,7 @@ function show(i, step){
   const sl = slides[i];
   if(changed){ sl.classList.remove('active'); void sl.offsetWidth; sl.classList.add('active'); }
   if(sl.dataset.steps) sl.dataset.step = step ?? 0;
+  syncSteps(sl);
   cur = i;
   document.getElementById('progress').style.width = ((i+1)/slides.length*100)+'%';
   document.getElementById('counter').textContent = `${i+1} / ${slides.length}`;
@@ -1583,14 +2044,19 @@ function show(i, step){
   document.getElementById('notes-body').innerHTML = n ? n.innerHTML : '';
   history.replaceState(null,'','#'+(i+1)+(sl.dataset.steps?'.'+sl.dataset.step:''));
 }
+/* reveal elements marked data-at="n" once the slide reaches step n */
+function syncSteps(sl){
+  const st = +(sl.dataset.step || 0);
+  sl.querySelectorAll('.rv').forEach(el=>el.classList.toggle('in', +el.dataset.at <= st));
+}
 function next(){
   const sl = slides[cur];
-  if(sl.dataset.steps && +sl.dataset.step < +sl.dataset.steps-1){ sl.dataset.step = +sl.dataset.step+1; history.replaceState(null,'','#'+(cur+1)+'.'+sl.dataset.step); return; }
+  if(sl.dataset.steps && +sl.dataset.step < +sl.dataset.steps-1){ sl.dataset.step = +sl.dataset.step+1; syncSteps(sl); history.replaceState(null,'','#'+(cur+1)+'.'+sl.dataset.step); return; }
   show(cur+1);
 }
 function prev(){
   const sl = slides[cur];
-  if(sl.dataset.steps && +sl.dataset.step > 0){ sl.dataset.step = +sl.dataset.step-1; history.replaceState(null,'','#'+(cur+1)+'.'+sl.dataset.step); return; }
+  if(sl.dataset.steps && +sl.dataset.step > 0){ sl.dataset.step = +sl.dataset.step-1; syncSteps(sl); history.replaceState(null,'','#'+(cur+1)+'.'+sl.dataset.step); return; }
   if(cur>0){ const p = slides[cur-1]; show(cur-1, p.dataset.steps ? +p.dataset.steps-1 : undefined); }
 }
 document.addEventListener('keydown',e=>{
@@ -1599,13 +2065,15 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='Home') show(0);
   else if(e.key==='End') show(slides.length-1);
   else if(e.key==='n'||e.key==='N') document.getElementById('notes-panel').classList.toggle('open');
-  else if(e.key==='c'||e.key==='C') document.body.classList.toggle('show-counter');
+  else if(e.key==='c'||e.key==='C') document.body.classList.toggle('hide-slide-num');
   else if(e.key==='f'||e.key==='F'){ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
 });
-document.getElementById('viewport').addEventListener('click',e=>{ (e.clientX < window.innerWidth*0.25) ? prev() : next(); });
+document.getElementById('viewport').addEventListener('click',e=>{ if(e.button===0) next(); });
+document.addEventListener('contextmenu',e=>{ e.preventDefault(); prev(); });
 window.addEventListener('resize',fit);
 
 renderPeople(); renderGirls(); renderPhones(); renderDots(); renderCrowd(); fit();
+slides.forEach((s,k)=>{ const b=document.createElement('div'); b.className='slide-num'; b.textContent=k+1; s.appendChild(b); const g=document.createElement('div'); g.className='cam-guide'; s.appendChild(g); });
 if(new URLSearchParams(location.search).has('static')){ document.body.classList.add('static'); document.getElementById('hint').style.display='none'; }
 const m = location.hash.match(/^#(\d+)(?:\.(\d+))?/);
 show(m ? +m[1]-1 : 0, m && m[2] ? +m[2] : undefined);
