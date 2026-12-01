@@ -1318,8 +1318,6 @@ body.hide-slide-num .slide-num{display:none}
 /* 8 phones start below the presenter circle */
 #s-reach .chan{top:262px}
 #s-reach .inout{bottom:70px}
-/* faint guide for where the presenter circle sits */
-.cam-guide{position:absolute;right:30px;top:30px;width:280px;height:280px;border-radius:50%;border:5px solid rgba(214,60,50,.28);pointer-events:none;z-index:45}
 /* team v4: founders in one row, same size */
 #s-team .tf.top,#s-team .tf.bl,#s-team .tf.br{top:400px;width:340px;margin-left:-170px;flex-direction:column;align-items:center;gap:0;text-align:center}
 #s-team .tf.top{left:590px}#s-team .tf.bl{left:960px}#s-team .tf.br{left:1330px}
@@ -2073,7 +2071,7 @@ document.addEventListener('contextmenu',e=>{ e.preventDefault(); prev(); });
 window.addEventListener('resize',fit);
 
 renderPeople(); renderGirls(); renderPhones(); renderDots(); renderCrowd(); fit();
-slides.forEach((s,k)=>{ const b=document.createElement('div'); b.className='slide-num'; b.textContent=k+1; s.appendChild(b); const g=document.createElement('div'); g.className='cam-guide'; s.appendChild(g); });
+slides.forEach((s,k)=>{ const b=document.createElement('div'); b.className='slide-num'; b.textContent=k+1; s.appendChild(b); });
 if(new URLSearchParams(location.search).has('static')){ document.body.classList.add('static'); document.getElementById('hint').style.display='none'; }
 const m = location.hash.match(/^#(\d+)(?:\.(\d+))?/);
 show(m ? +m[1]-1 : 0, m && m[2] ? +m[2] : undefined);
