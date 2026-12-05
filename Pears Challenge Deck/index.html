@@ -1159,6 +1159,32 @@ h1,h2,h3,h4{font-family:'Poppins',sans-serif;color:var(--heading);font-weight:70
 #s-close .final .thanks{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:22px;font-family:'Poppins';font-weight:700;font-size:30px;color:var(--accent)}
 #s-close .final .thanks img{height:46px}
 
+/* ---------- MARKET + COMPETITION (draft) ---------- */
+#s-market h2{position:absolute;top:50px;left:0;right:0;text-align:center;font-size:52px}
+#s-market .msub2{position:absolute;top:126px;left:0;right:0;text-align:center;font-family:'Poppins';font-weight:700;font-size:24px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange-ink)}
+#s-market .tiles{position:absolute;top:325px;left:120px;right:120px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px;align-items:stretch}
+#s-market .tile{border-radius:26px}
+#s-market .seg-title{height:88px;padding:0 14px;font-size:25px;gap:10px}
+#s-market .seg-title .ms{font-size:34px}
+#s-market .t-agri .seg-title{background:linear-gradient(160deg,#E3F1D0 0%,#BFDF9C 100%)}
+#s-market .t-agri .seg-title .ms{color:var(--green-dark)}
+#s-market .t-help .seg-title{background:linear-gradient(160deg,#E4ECF7 0%,#BCD2EC 100%)}
+#s-market .t-help .seg-title .ms{color:#2F5E8E}
+#s-market .t-ngo .seg-title{background:linear-gradient(160deg,#F6E3EC 0%,#E9C0D3 100%)}
+#s-market .t-ngo .seg-title .ms{color:#8E3F63}
+#s-market .mnum{margin-top:30px;font-family:'Poppins';font-weight:800;font-size:96px;line-height:1;color:var(--orange-num)}
+#s-market .mlab{margin-top:12px;padding:0 22px;font-size:25px;font-weight:800;line-height:1.3;color:var(--heading)}
+#s-market .mmoney{margin:16px 18px 0;display:inline-flex;align-items:center;gap:8px;background:var(--gold-soft);color:var(--gold-ink);font-size:20px;font-weight:800;line-height:1.25;padding:8px 16px;border-radius:18px;text-align:left}
+#s-market .mmoney .ms{font-size:26px;flex-shrink:0}
+#s-market .mchips{margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#s-market .mchips span{background:var(--green-soft);color:var(--text);font-size:19px;font-weight:700;padding:4px 12px;border-radius:99px}
+#s-market .mchips b{color:var(--green-deeper)}
+#s-market .mtag{margin-top:16px;display:inline-block;background:var(--green-soft);color:var(--green-deeper);font-size:20px;font-weight:800;padding:5px 16px;border-radius:99px}
+#s-market .mtag.neu{background:var(--gold-soft);color:var(--gold-ink)}
+#s-market .tile{padding-bottom:34px}
+#s-market .mtop{width:100%;display:flex;flex-direction:column;align-items:center}
+#s-market .mk-src{position:absolute;left:100px;right:100px;bottom:22px;text-align:center;font-size:14px;line-height:1.4;color:var(--muted)}
+
 /* ---------- chrome: hint, notes, progress ---------- */
 #progress{position:fixed;left:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--green),var(--orange));transition:width .4s ease;z-index:50;opacity:.85}
 #hint{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(0,0,0,.65);color:#fff;font:600 14px Nunito,sans-serif;
@@ -1318,6 +1344,9 @@ body.hide-slide-num .slide-num{display:none}
 /* 8 phones start below the presenter circle */
 #s-reach .chan{top:262px}
 #s-reach .inout{bottom:70px}
+/* faint guide for where the presenter circle sits */
+/* 16:9 box matching an iMovie picture-in-picture inset: 480x270 (1/4 of the frame width), 30px from the top and right edges */
+.cam-guide{position:absolute;right:30px;top:30px;width:480px;height:270px;box-sizing:border-box;border-radius:0;border:5px solid rgba(214,60,50,.28);pointer-events:none;z-index:45}
 /* team v4: founders in one row, same size */
 #s-team .tf.top,#s-team .tf.bl,#s-team .tf.br{top:400px;width:340px;margin-left:-170px;flex-direction:column;align-items:center;gap:0;text-align:center}
 #s-team .tf.top{left:590px}#s-team .tf.bl{left:960px}#s-team .tf.br{left:1330px}
@@ -1326,6 +1355,43 @@ body.hide-slide-num .slide-num{display:none}
 #s-team .tf.top .tf-txt{align-items:center}
 #s-team .tf .tagline,#s-team .tf.top .tagline{font-size:24px;padding:6px 14px;max-width:none}
 #s-team .dayone{top:380px}
+/* team v5: bigger photos + one-line background */
+#s-team .tf.top,#s-team .tf.bl,#s-team .tf.br{top:220px;width:500px;margin-left:-250px}
+#s-team .tf.top{left:420px}#s-team .tf.bl{left:960px}#s-team .tf.br{left:1500px}
+#s-team .tf .p-photo,#s-team .tf.top .p-photo{--ps:360px;border-width:9px}
+#s-team .tf .p-name,#s-team .tf.top .p-name{font-size:48px;margin-top:16px}
+#s-team .tf .bio{margin-top:16px;font-size:25px;font-weight:600;line-height:1.35;color:var(--text);max-width:440px;text-align:center}
+/* ===== 16:9 PiP box (480x270, top-right): keep x>1390 free above y=310 ===== */
+/* titles + subtitles centre in the space left of the box */
+#s-who h2,#s-tech h2,#s-reach h2,#s-dash h2,#s-innov h2,#s-model h2,#s-market h2,#s-where h2,#s-team h2,
+#s-who .who-sub,#s-model .msub,#s-market .msub2{left:250px;right:530px}
+#s-tech h2,#s-reach h2,#s-model h2{font-size:52px}
+/* 3 Alex: photo on the right (under the box), story on the left */
+#s-peter .half.left{left:auto;right:0}
+#s-peter .half.right{right:auto;left:0}
+#s-peter .left::after{background:linear-gradient(270deg,rgba(40,30,20,.0) 50%,rgba(255,248,238,.25))}
+#s-peter .right{padding-top:96px}
+#s-peter .thought{right:auto;left:110px;top:250px}
+#s-peter .thought::before{left:auto;right:22px}
+#s-peter .thought::after{left:auto;right:-4px}
+/* 5 headline centres left of the box */
+#s-problem .pr-head{right:530px;left:90px}
+/* 6 "Until now / Now: both" column starts below the box */
+#s-innov .say{top:315px}
+/* 7 conversation panel ends left of the box */
+#s-tech .convo{left:880px;width:500px}
+/* 8 channel label sits left, above the first phone */
+#s-reach .chan .cap{align-self:flex-start;margin-left:60px}
+/* 9 dashboard starts below the box */
+#s-dash .dash{top:318px;scale:.72}
+/* 10 statement shifts left once it moves up */
+#s-imagine .head{transition:transform .8s cubic-bezier(.2,.7,.2,1),translate .8s cubic-bezier(.2,.7,.2,1)}
+#s-imagine .head{transition:translate .8s cubic-bezier(.2,.7,.2,1),scale .8s cubic-bezier(.2,.7,.2,1)}
+#s-imagine[data-step="0"] .head{translate:0 290px;scale:1.15}
+#s-imagine:not([data-step="0"]) .head{translate:-265px 0}
+/* 2 Mark: smaller header so the text ends left of the box */
+#s-emmanuel .person .p-photo{--ps:140px}
+#s-emmanuel .person .p-org{font-size:22px}
 </style>
 </head>
 <body>
@@ -1334,8 +1400,7 @@ body.hide-slide-num .slide-num{display:none}
 <!-- ============ 0 · TITLE ============ -->
 <section class="slide" id="s-title">
   <div class="center">
-    <span class="pill a-rise"><span class="ms">emoji_events</span>Pears Challenge 2026 · East Africa</span>
-    <img class="big-logo a-rise" style="--d:.15s" src="images/brand/inua_logo.png" alt="iNua Technologies">
+    <img class="big-logo a-rise" style="--d:.15s" src="images/brand/inua_logo.svg" alt="iNua Technologies">
     <h1 class="a-rise" style="--d:.3s">Putting the right expert within everyone's reach</h1>
     <div class="team-heads a-rise" style="--d:.6s">
       <i style="--img:url('images/agents/baraka.png');--z:1"></i>
@@ -1379,8 +1444,9 @@ body.hide-slide-num .slide-num{display:none}
     </div>
     <div class="source rv" data-at="1"><b>Source:</b> <span data-org="emmanuel">A child helpline</span>, organisation-reported (first half of 2026)</div>
   </div>
-  <img class="logo-corner on-dark" src="images/brand/inua_logo.png" alt="">
+  <img class="logo-corner on-dark" src="images/brand/inua_logo.svg" alt="">
   <div class="notes">
+    <p>Everything you'll hear today, every number and every story, comes from real conversations with real organisations on the ground, and some of them are already paying customers.</p>
     <p>Picture this. A twelve-year-old girl in a rural village is living with gender-based violence. In a moment of distress, she finds the courage to call the free child helpline. The phone rings, and rings. Right now, a call like hers has only about a six-in-ten chance of being answered [1].</p>
     <p>Mark manages that helpline, and he lives this reality every day. With today's team and setup, about four in ten calls go unanswered. How quickly his team picks up, and how many calls they miss in a day, are among their primary KPIs, because they decide whether a girl like her gets help.</p>
     <p>And you never know which missed call was the emergency, because no one picked it up. One missed emergency is one too many. And they can only answer as many calls as they have people free to take them</p>
@@ -1419,7 +1485,7 @@ body.hide-slide-num .slide-num{display:none}
     <q class="story-q rv" data-at="2">What are you struggling with?… The word that we've been using is customer intimacy.</q>
     <div class="source rv" data-at="1"><b>Source:</b> <span data-org="peter">A solar irrigation company</span>, organisation-reported (call, Aug 2026) · each dot ≈ 1,000 people</div>
   </div>
-  <img class="logo-corner on-dark" src="images/brand/inua_logo.png" alt="">
+  <img class="logo-corner on-dark" src="images/brand/inua_logo.svg" alt="">
   <div class="notes">
     <p>Alex works at a solar irrigation company. They sell their systems to smallholder farmers in Kenya. They employ 60 agents in their call centre, and they serve over 60,000 paying customers [2].</p>
     <p>They want to scale. They already have more than 250,000 farmer leads in their database. But they don't have the capacity to reach out to these farmers in a meaningful way.</p>
@@ -1433,7 +1499,7 @@ body.hide-slide-num .slide-num{display:none}
 
 <!-- ============ 5 · WHO ============ -->
 <section class="slide" id="s-who">
-  <h2 class="a-rise">Mark and Alex are not alone</h2>
+  <h2 class="a-rise">Pain points that validate the problem</h2>
   <div class="who-sub a-rise" style="--d:.15s">Organisations serving rural people</div>
   <div class="tiles">
     <div class="tile t-help rv" data-at="0">
@@ -1477,7 +1543,7 @@ body.hide-slide-num .slide-num{display:none}
     <span><b>Sources:</b> our calls with each organisation, Aug–Nov 2026 (figures organisation-reported)</span>
   </div>
   <div class="notes">
-    <p>Mark and Alex are not alone. Robert runs a solar pay-as-you-go company in Zimbabwe. Ben leads programmes for an NGO in Mozambique [7]. Professional helplines, agricultural services, solar pay-as-you-go providers, NGOs: each one meets the same wall at its call centre, whether it exists or whether it should be created.</p>
+    <p>Mark and Alex are not alone. Robert runs a solar pay-as-you-go company in Zimbabwe. Ben leads programmes for an NGO in Mozambique [7]. Professional helplines, agricultural services, solar pay-as-you-go providers, NGOs: these are the sectors where our sales process has shown us organisations with this need. Each one meets the same wall at its call centre, whether it exists or whether it should be created.</p>
     <p>Running a proper call centre for rural audiences is complex. People speak many languages, but each agent speaks only one or two. One call often needs several experts: a caller can ask about payments, the pump and the crop in the same call, so the call is passed from one person to another. Help in time, for example in an emergency, is mostly not available. And every caller has to be identified and verified before anyone can help them. How?</p>
     <p class="flag">⚑ Tile quotes are verbatim from the meeting transcripts, trimmed only with "…": solar PAYG founder (Oct 22), NGO national director (Sep 1), agricultural organisation, Tech Product lead (written pilot brief, Sep 2026, not a call transcript), solar energy-as-a-service startup, Nigeria (Nov 3; first word capitalised), animal welfare NGO (Oct 12). Mark's and Alex's quotes and pains moved to slides 2 and 3.</p>
     <p class="flag">⚑ Pains are drafted from local call notes and customer documents because the Customer Pains Summary Google Doc wasn't accessible. Swap in that tab's wording once shared.</p>
@@ -1514,11 +1580,11 @@ body.hide-slide-num .slide-num{display:none}
     <div class="chip rv" data-at="1"><b>23%</b><div><span>of rural Africans use the internet</span><small>ITU 2025</small></div></div>
     <div class="take rv" data-at="1"><div class="tk one"><div class="pic"><span class="ms">person</span><span class="coin"></span></div><small>Little from each person</small></div><span class="op">&times;</span><div class="tk crowd"><div class="dots"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i style="--i:29"></i><i style="--i:30"></i><i style="--i:31"></i><i style="--i:32"></i><i style="--i:33"></i><i style="--i:34"></i><i style="--i:35"></i><i style="--i:36"></i><i style="--i:37"></i><i style="--i:38"></i><i style="--i:39"></i><i style="--i:40"></i><i style="--i:41"></i><i style="--i:42"></i><i style="--i:43"></i><i style="--i:44"></i><i style="--i:45"></i><i style="--i:46"></i><i style="--i:47"></i><i style="--i:48"></i><i style="--i:49"></i><i style="--i:50"></i><i style="--i:51"></i><i style="--i:52"></i><i style="--i:53"></i><i style="--i:54"></i><i style="--i:55"></i><i style="--i:56"></i><i style="--i:57"></i><i style="--i:58"></i><i style="--i:59"></i><i style="--i:60"></i><i style="--i:61"></i><i style="--i:62"></i><i style="--i:63"></i><i style="--i:64"></i><i style="--i:65"></i><i style="--i:66"></i><i style="--i:67"></i><i style="--i:68"></i><i style="--i:69"></i><i style="--i:70"></i><i style="--i:71"></i></div><small>Very many people</small></div><span class="op">=</span><div class="tk pile"><div class="stack"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i></div><small>Profitable</small></div></div>
   </div>
-  <img class="logo-corner" src="images/brand/inua_logo.png" alt="">
+  <img class="logo-corner" src="images/brand/inua_logo.svg" alt="">
   <div class="notes">
     <p>Very different organisations, facing the same problem: they can't create meaningful, direct communication at scale with their rural clients in East Africa. Why is it so complex? <b>[click]</b> About two in three people in East Africa live in rural areas [11]. In rural Sub-Saharan Africa, 46% of people live in extreme poverty, more than twice the urban rate [3]. Only about a third of rural Africans own a smartphone, half the urban rate [5], and only 23% of rural Africans use the internet at all [4].</p>
     <p>So if your services are aimed at rural Africa, your clients most likely have very little money, and very few ways to reach them. You probably earn little from each person, so you have to reach very large numbers to make it work.</p>
-    <p><b>[click]</b> Today, businesses have three main ways to reach rural customers, and none of them is a perfect fit. Call centres and field teams give real, quality service, but they're limited by how many workers they can support. <b>[click]</b> Bulk SMS and IVR can reach millions, but they don't allow a real dialogue. <b>[click]</b> And apps need the smartphones and data that most people don't have.</p>
+    <p><b>[click]</b> Today, businesses have three main ways to reach rural customers, and none of them is a perfect fit. Call centres and field teams give real, quality service, but they're limited by how many workers they can support. That means that today, meaningful growth relies on hiring more people, and growth that relies on people can never be exponential. <b>[click]</b> Bulk SMS and IVR can reach millions, but they don't allow a real dialogue. <b>[click]</b> And apps need the smartphones and data that most people don't have.</p>
     <p><b>[click]</b> So organisations are stuck choosing between scale and quality.</p>
   </div>
 </section>
@@ -1555,7 +1621,7 @@ body.hide-slide-num .slide-num{display:none}
     </div>
     <div class="closer rv" data-at="3"><span class="ms">tune</span>We automate processes and allow organizations to scale both the number of people they serve and the different services they are able to give</div>
   </div>
-  <img class="logo-corner" src="images/brand/inua_logo.png" alt="">
+  <img class="logo-corner" src="images/brand/inua_logo.svg" alt="">
   <div class="notes">
     <p>We ask: why choose? <b>[click]</b> iNua brings scale and quality together.</p>
     <p><b>[click]</b> With iNua, conversations go both ways, capacity grows without hiring, regular check-ins catch problems early, and every call is answered, day or night, in the person's own language. And because the conversation never stops, organisations stay in touch with every customer, every day, and collect valuable data and feedback all the time, not once a year in a survey.</p>
@@ -1568,10 +1634,10 @@ body.hide-slide-num .slide-num{display:none}
   <h2>One team of experts, one conversation</h2>
   <div class="team">
     <svg class="feed" viewBox="0 0 1160 580" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M185 245 C 290 350, 460 340, 568 222"/>
-      <path d="M420 200 C 470 165, 525 170, 568 212"/>
-      <path d="M738 215 C 690 170, 635 175, 592 212"/>
-      <circle class="hub" cx="580" cy="218" r="11"/>
+      <path d="M185 245 C 280 330, 430 290, 518 160"/>
+      <path d="M420 200 C 450 175, 485 155, 516 151"/>
+      <path d="M738 215 C 690 150, 600 125, 542 147"/>
+      <circle class="hub" cx="529" cy="150" r="11"/>
     </svg>
     <div class="xp xp-nia" style="--c:var(--nia)"><i class="glow"></i><img src="images/agents/nia.png" alt="Nia"><span class="agent-chip" style="--c:var(--nia)">Nia <small>Customer Support</small></span></div>
     <div class="xp xp-josef" style="--c:var(--josef)"><i class="glow"></i><img src="images/agents/josef.png" alt="Josef"><span class="agent-chip" style="--c:var(--josef)">Josef <small>Payments &amp; Financial Adviser</small></span></div>
@@ -1606,7 +1672,7 @@ body.hide-slide-num .slide-num{display:none}
       <div class="stamp rv" data-at="5"><span class="ms">sync_alt</span>All in one call · in their own language</div>
     </div>
   </div>
-  <img class="logo-corner" src="images/brand/inua_logo.png" alt="">
+  <img class="logo-corner" src="images/brand/inua_logo.svg" alt="">
   <div class="notes">
     <p>With iNua, every organisation gets its own team of AI experts, built on its own knowledge base. In one conversation, people reach every expert they need, talking with them in a real human-like conversation.</p>
     <p><b>[click]</b> When a farmer calls about a broken pump, <b>[click]</b> Nia will help him fix it using the system troubleshooting guide, <b>[click]</b> Josef will collect the monthly payment by mobile money, <b>[click]</b> and Chris will answer a question about watering that just popped up in his head. <b>[click]</b> All in the same call. All in their own language.</p>
@@ -1659,7 +1725,7 @@ body.hide-slide-num .slide-num{display:none}
     </div>
   </div>
   <div class="inout rv" data-at="3"><span class="ms">swap_horiz</span>Inbound and outbound: they answer, and they can also reach out</div>
-  <img class="logo-corner" src="images/brand/inua_logo.png" alt="">
+  <img class="logo-corner" src="images/brand/inua_logo.svg" alt="">
   <div class="notes">
     <p><b>[click]</b> When the situation really needs a person, like a bigger sale, a complex question, or an urgent case, it goes to the team with a summary. The team's time is dedicated to the conversations that actually need them.</p>
     <p><b>[click]</b> Our agents talk with people through the channels they already use: WhatsApp, voice calls and SMS.</p>
@@ -1688,7 +1754,7 @@ body.hide-slide-num .slide-num{display:none}
   </div>
   <div class="dash a-rise" style="--d:.4s">
     <aside class="dside">
-      <img src="images/brand/inua_logo.png" alt="iNua">
+      <img src="images/brand/inua_logo.svg" alt="iNua">
       <nav><span class="on"><span class="ms">space_dashboard</span>Overview</span><span><span class="ms">forum</span>Conversations</span><span><span class="ms">smart_toy</span>Agents</span>
         <span><span class="ms">support_agent</span>Handovers</span><span><span class="ms">insights</span>Insights</span><span><span class="ms">contacts</span>Contacts</span></nav>
     </aside>
@@ -1735,7 +1801,7 @@ body.hide-slide-num .slide-num{display:none}
     </div>
   </div>
   <div class="dash-note a-fade" style="--d:1.4s">Illustrative data</div>
-  <img class="logo-corner" src="images/brand/inua_logo.png" alt="">
+  <img class="logo-corner" src="images/brand/inua_logo.svg" alt="">
   <div class="notes">
     <p>And every conversation, from every expert and every channel, lands in one place. Each organisation sees what people are asking, which cases need a person, and what's changing on the ground, as it happens. Their team doesn't need to listen to every call; they focus on the conversations that actually need them.</p>
     <p>iNua, our data analyst, sits in the middle: every conversation flows through her and becomes insight on the dashboard.</p>
@@ -1788,7 +1854,7 @@ body.hide-slide-num .slide-num{display:none}
       <div class="tags"><span>Outbound calls</span><span>Uses existing farmer data</span><span>Data collection</span><span>Handover to sales</span></div>
     </div>
   </div>
-  <img class="logo-corner" src="images/brand/inua_logo.png" alt="">
+  <img class="logo-corner" src="images/brand/inua_logo.svg" alt="">
   <div class="notes">
     <p>On arrival, the headline only. Click 1, Mark's panel: Now imagine Mark's helpline with iNua. The girl calls, and the first thing that happens is that she's answered, immediately, day or night, in her own language. That alone moves Mark's most important KPI. If she has a general question, Nia, the helpline's AI expert, answers it, using the helpline's own approved guidance. If it's more than that, Nia stays with her, keeps her talking, and flags the case. A counsellor picks up, already knowing her story, and she gets the help she needs, in time.</p>
     <p>Click 2, Alex's panel: Now imagine Alex. His company already has data on 250,000 farmers who aren't customers yet [2]. With iNua, it doesn't wait for them to call. Chris, the company's AI agent, calls each farmer, on any phone, in her language, already knowing who she is. Chris asks what she's growing this season and what's worrying her, and records every answer in her profile. Chris also gives her useful advice right away, like an updated weather tip, relevant to her location. And when she's ready for a pump, the call goes straight to Alex's sales team, who now know exactly what she needs. Every call adds value for the farmer and gives the company a better chance to make the sale.</p>
@@ -1819,10 +1885,64 @@ body.hide-slide-num .slide-num{display:none}
     <div class="lever rv" data-at="1"><div class="lic"><span class="ms">groups</span></div><div><b>Reach more people</b></div></div>
     <div class="lever rv" data-at="1"><div class="lic"><span class="ms">add_task</span></div><div><b>Give more services</b><small>Advice, reminders, payments, support</small></div></div>
   </div>
-  <img class="logo-corner" src="images/brand/inua_logo.png" alt="">
+  <img class="logo-corner" src="images/brand/inua_logo.svg" alt="">
   <div class="notes">
-    <p>Our business model is very simple: it's usage-based. Our goal is to let organisations do more with what they already have. They pay only for what they use, so they can grow their reach and services step by step. <b>[click]</b> And when they grow, we grow.</p>
+    <p>Our business model is very simple: it's usage-based. That means our customers pay according to how much our agents communicate with their customers: per minute of conversation, or per number of messages. Our goal is to let organisations do more with what they already have. They pay only for what they use, so they can grow their reach and services step by step. <b>[click]</b> And when they grow, we grow.</p>
     <p>And for NGOs, it matters more than ever: global aid fell by 23% in 2025, the largest drop on record [8].</p>
+  </div>
+</section>
+
+<!-- ============ 11b · MARKET + COMPETITION (draft) ============ -->
+<section class="slide" id="s-market">
+  <h2 class="a-rise">A huge and growing market</h2>
+  <div class="msub2 a-rise" style="--d:.15s">Our customers: organisations serving rural people</div>
+  <div class="tiles">
+    <div class="tile t-help rv" data-at="0">
+      <div class="seg-title"><span class="ms">support_agent</span>Professional helplines</div>
+      <div class="mtop">
+      <div class="mnum">780K</div>
+      <div class="mlab">contacts a year to child helplines in Kenya, Uganda, Tanzania and Burundi</div>
+      <div class="mtag neu">Mostly phone calls</div>
+      </div>
+    </div>
+    <div class="tile t-agri rv" data-at="0">
+      <div class="seg-title"><span class="ms">agriculture</span>Agricultural extension services</div>
+      <div class="mtop">
+      <div class="mnum">5M</div>
+      <div class="mlab">smallholder families supplying companies with coffee, milk and tea, in Kenya and Uganda alone</div>
+      <div class="mchips"><span><b>Coffee</b> 2.6M</span><span><b>Dairy</b> 1.8M</span><span><b>Tea</b> 600K</span></div>
+      <div class="mmoney"><span class="ms">payments</span>$4.3B in coffee and tea exports in 2025</div>
+      </div>
+    </div>
+    <div class="tile t-payg rv" data-at="0">
+      <div class="seg-title"><span class="ms">solar_power</span>Solar pay&#8209;as&#8209;you&#8209;go</div>
+      <div class="mtop">
+      <div class="mnum">3.4M</div>
+      <div class="mlab">pay-as-you-go solar systems sold in East Africa in 2025</div>
+      <div class="mtag">&#9650; 45% in one year</div>
+      <div class="mmoney"><span class="ms">payments</span>$525M in customer payments still to collect in Kenya, Tanzania &amp; Uganda</div>
+      </div>
+    </div>
+    <div class="tile t-ngo rv" data-at="0">
+      <div class="seg-title"><span class="ms">volunteer_activism</span>NGO supporting rural populations</div>
+      <div class="mtop">
+      <div class="mnum">$1.5B</div>
+      <div class="mlab">spent on projects in one year by NGOs in Kenya alone</div>
+      <div class="mtag neu">12,600+ NGOs registered</div>
+      </div>
+    </div>
+  </div>
+  <div class="mk-src a-fade" style="--d:1s">Sources: Child Helpline International, 2022 data · Uganda Coffee Development Authority, 2025 · Kenya Ministry of Agriculture via KNCCI, 2025 · Invest Kenya, Dairy Sector Pack 2026 · KTDA · Kenya National Bureau of Statistics, 2026 · GOGLA, Off-Grid Solar Market Report 2026 · CGAP &amp; MFR, 2023 · Kenya NGOs Co-ordination Board, 2022/23</div>
+  <img class="logo-corner" src="images/brand/inua_logo.svg" alt="">
+  <div class="notes">
+    <p>These numbers are just a small glimpse of our market. In Kenya and Uganda alone, 5 million smallholder families supply companies with coffee, milk and tea, and coffee and tea exports bring in over 4 billion dollars a year [12]. That's just a few crops, in just two countries. Across Africa, the businesses that rely on smallholder farmers make up a gigantic market.</p>
+    <p>Solar pay-as-you-go is growing fast too. Last year, sales of pay-as-you-go systems in East Africa grew by 45%, to 3.4 million [13]. In Kenya, Tanzania and Uganda, customers still owe these companies over half a billion dollars in instalments, and every one of those payments has to be collected [14].</p>
+    <p>The success of all these companies relies on an ongoing relationship and high engagement with these farmers and solar customers.</p>
+    <p class="flag">⚑ Competition, Viamo, "How we grow" and the "Why they need iNua" facts were removed at Michal's request (Dec 5); all figures are now East Africa only. The Viamo comparison could go into the innovation script if wanted. Script approved Dec 5; references [12]–[16] are in both script PDFs. The helpline [15] and NGO [16] figures are on screen but not read aloud.</p>
+    <p class="flag">⚑ Helplines: 780K = Tanzania 325,489 + Uganda 292,040 + Kenya 162,056 + Burundi 4,518 = 784,103 contacts in 2022 (CHI, Voices of Children and Young People Technical Report, 2022 data, p.16). Rwanda and Ethiopia did not report. "Mostly phone calls" = 88.3% of contacts in the Africa region came by phone (same report, p.18; no East Africa split). For comparison, the 14 reporting African helplines received 2,857,609 contacts in total. CHI publishes no Africa or East Africa figure for missed contacts (only 500K worldwide, 2024 factsheet).</p>
+    <p class="flag">⚑ Agri 5M = Uganda coffee 1.8M households (UCDA website) + Kenya coffee ~800,000 smallholders (Ministry of Agriculture 2024, quoted in KNCCI Coffee Sector-Wide Impact Assessment 2025, p.6) + Kenya dairy 1.8M smallholder households (Invest Kenya Dairy Sector Pack, Mar 2026, p.10) + Kenya tea ~600,000 smallholders (KTDA website). A rough sum: it mixes households and farmers, and about 80% of Kenyan milk is sold informally. $4.3B = calendar year 2025 exports: Uganda coffee US$2.5B (UCDA Monthly Coffee Report Dec 2025, p.1) + Kenya coffee KSh 52.06bn + Kenya tea KSh 186.91bn (KNBS Leading Economic Indicators Dec 2025, Table 10, KRA data, provisional; sum of 12 months; ≈ US$0.40B + US$1.45B at the 2025 average of KSh 129.3/US$). Replaced the earlier $4.2B, which mixed periods and used a tea figure that was not export earnings. The header still says "Agricultural extension services" to match slide 4; consider "Agribusiness" on both.</p>
+    <p class="flag">⚑ Solar: 3.4M PAYGo units and +45% = GOGLA Global Off-Grid Solar Market Report 2026, p.30 (East Africa). $525M = outstanding PAYGo receivables (instalments customers still owe) in Kenya US$348M + Tanzania US$90M + Uganda US$87M, MFR estimate, 2022 data (CGAP blog "What Have We Learned from Recent PAYGo Off-Grid Solar Analysis?", 3 Nov 2023). No East Africa-only turnover is published; the $3.8B global turnover figure was dropped.</p>
+    <p class="flag">⚑ NGOs: $1.5B = KSh 197.9bn at about KSh 130/US$ (Kenya NGOs Co-ordination Board, Annual NGO Sector Report 2022/23, via press coverage); 12,643 = every NGO ever registered, only 2,829 filed returns that year.</p>
   </div>
 </section>
 
@@ -1838,7 +1958,7 @@ body.hide-slide-num .slide-num{display:none}
     <div class="cc-num"><b>17</b><span>organisations<br>we support</span></div>
     <div class="cc-countries"><span><span class="ms">location_on</span>Nigeria</span><span><span class="ms">location_on</span>Uganda</span><span><span class="ms">location_on</span>Rwanda</span><span><span class="ms">location_on</span>Kenya</span><span><span class="ms">location_on</span>Zimbabwe</span></div>
   </div>
-  <img class="logo-corner" src="images/brand/inua_logo.png" alt="">
+  <img class="logo-corner" src="images/brand/inua_logo.svg" alt="">
   <div class="notes">
     <p>Today, we already work with 17 local organisations across Kenya, Rwanda, Uganda, Nigeria and Zimbabwe.</p>
     <p class="flag">⚑ The client is described as a philanthropic foundation, not named, to keep client names out of the deck.</p>
@@ -1849,10 +1969,10 @@ body.hide-slide-num .slide-num{display:none}
 <!-- ============ 10 · WHY US ============ -->
 <section class="slide" id="s-team" data-steps="4">
   <h2>The team</h2>
-  <div class="tf top rv" data-at="1"><div class="person col" data-person="michal" data-meta="none"></div><div class="tf-txt"><div class="p-name">Michal</div><div class="tagline">CEO &amp; CTO</div></div></div>
-  <div class="tf bl rv" data-at="2"><div class="person col" data-person="adi" data-meta="none"></div><div class="p-name">Adi</div><div class="tagline">COO</div></div>
-  <div class="tf br rv" data-at="3"><div class="person col" data-person="gilad" data-meta="none"></div><div class="p-name">Gilad</div><div class="tagline">Business development</div></div>
-  <img class="logo-corner" src="images/brand/inua_logo.png" alt="">
+  <div class="tf top rv" data-at="1"><div class="person col" data-person="michal" data-meta="none"></div><div class="tf-txt"><div class="p-name">Michal</div><div class="tagline">CEO &amp; CTO</div><div class="bio">Software developer from Israel's AgTech startup world, with years of travel and volunteering in East Africa</div></div></div>
+  <div class="tf bl rv" data-at="2"><div class="person col" data-person="adi" data-meta="none"></div><div class="p-name">Adi</div><div class="tagline">COO</div><div class="bio">Organisational consultant, then founded and led an ad-tech startup</div></div>
+  <div class="tf br rv" data-at="3"><div class="person col" data-person="gilad" data-meta="none"></div><div class="p-name">Gilad</div><div class="tagline">Business development</div><div class="bio">Long-time player in East Africa's agriculture market; iNua is his second venture in the region</div></div>
+  <img class="logo-corner" src="images/brand/inua_logo.svg" alt="">
   <div class="notes">
     <p>We're three co-founders.</p>
     <p><b>[click]</b> Michal Avidar is a software developer with experience in the Israeli AgTech startup world, and a long-standing personal connection to East Africa, built through years of travel and volunteering with local communities.</p>
@@ -1880,7 +2000,7 @@ body.hide-slide-num .slide-num{display:none}
   </div>
   <div class="final">
     <h2 class="a-rise" style="--d:1.3s">Every one of them deserves someone who answers.</h2>
-    <div class="thanks a-fade" style="--d:1.8s"><img src="images/brand/inua_logo.png" alt="iNua Technologies"><span>Thank you</span></div>
+    <div class="thanks a-fade" style="--d:1.8s"><img src="images/brand/inua_logo.svg" alt="iNua Technologies"><span>Thank you</span></div>
   </div>
   <div class="notes">
     <p>Behind every organisation are thousands of people like these. Farmers, families, children, communities. With iNua, every one of them can reach the right expert, in their own language, any time. Our goal is to make services accessible to everyone, while helping businesses become more profitable, creating stability and growth for the whole ecosystem, including us. Thank you.</p>
@@ -1906,7 +2026,7 @@ const PEOPLE = {
   peter:   {name:'Alex',    org:'A solar irrigation company<br>East Africa', photo:'images/people/alex.jpg'},
   tendai:  {name:'Robert',   org:'A solar pay-as-you-go company · Zimbabwe', photo:'images/people/robert.jpg'},
   samuel:  {name:'Ben',   org:'An NGO · Mozambique', photo:'images/people/ben.jpg'},
-  michal: {name:'Michal',  org:'Co-founder', photo:'images/people/michal.jpg', pos:'38% 30%'},
+  michal: {name:'Michal',  org:'Co-founder', photo:'images/people/michal.jpeg', pos:'38% 30%'},
   adi:    {name:'Adi',     org:'Co-founder', photo:'images/people/adi.jpg', pos:'50% 16%'},
   gilad:  {name:'Gilad',   org:'Co-founder', photo:'images/people/gilad.jpeg'}
 };
@@ -2071,7 +2191,7 @@ document.addEventListener('contextmenu',e=>{ e.preventDefault(); prev(); });
 window.addEventListener('resize',fit);
 
 renderPeople(); renderGirls(); renderPhones(); renderDots(); renderCrowd(); fit();
-slides.forEach((s,k)=>{ const b=document.createElement('div'); b.className='slide-num'; b.textContent=k+1; s.appendChild(b); });
+slides.forEach((s,k)=>{ const b=document.createElement('div'); b.className='slide-num'; b.textContent=k+1; s.appendChild(b); const g=document.createElement('div'); g.className='cam-guide'; s.appendChild(g); });
 if(new URLSearchParams(location.search).has('static')){ document.body.classList.add('static'); document.getElementById('hint').style.display='none'; }
 const m = location.hash.match(/^#(\d+)(?:\.(\d+))?/);
 show(m ? +m[1]-1 : 0, m && m[2] ? +m[2] : undefined);
